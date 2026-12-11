@@ -1,0 +1,95 @@
+name: nyc-taxi-integrador
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: taxi
+      POSTGRES_USER: taxi
+      POSTGRES_PASSWORD: taxi_local
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U taxi -d taxi']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+  pipeline:
+    build: ..
+    image: nyc-taxi-integrador:1.0.0
+    profiles: [pipeline]
+    environment:
+      PGHOST: postgres
+      PGDATABASE: taxi
+      PGUSER: taxi
+      PGPASSWORD: taxi_local
+      DATA_DIR: /app/data
+    volumes:
+      - taxi-data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: [python, /app/pipeline.py, --postgres]
+  kestra-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: kestra
+      POSTGRES_USER: kestra
+      POSTGRES_PASSWORD: kestra_local
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U kestra -d kestra']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - kestra-db-data:/var/lib/postgresql/data
+  kestra:
+    image: kestra/kestra:v1.3.37
+    user: root
+    command: server standalone
+    ports: ['127.0.0.1:9091:8080']
+    volumes:
+      - kestra-data:/app/storage
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /tmp/nyc-kestra-wd:/tmp/nyc-kestra-wd
+    environment:
+      KESTRA_CONFIGURATION: |
+        datasources:
+          postgres:
+            url: jdbc:postgresql://kestra-db:5432/kestra
+            driverClassName: org.postgresql.Driver
+            username: kestra
+            password: kestra_local
+        kestra:
+          server:
+            basic-auth:
+              username: admin@kestra.io
+              password: Admin1234
+          repository:
+            type: postgres
+          queue:
+            type: postgres
+          storage:
+            type: local
+            local:
+              base-path: /app/storage
+          tasks:
+            tmp-dir:
+              path: /tmp/nyc-kestra-wd/tmp
+          url: http://localhost:9091/
+          plugins:
+            configurations:
+              - type: io.kestra.plugin.scripts.runner.docker.Docker
+                values:
+                  volume-enabled: true
+    depends_on:
+      kestra-db:
+        condition: service_healthy
+networks:
+  default:
+    name: nyc-taxi-integrador
+volumes:
+  postgres-data:
+  kestra-db-data:
+  kestra-data:
+  taxi-data:
+    name: nyc-taxi-integrador-data

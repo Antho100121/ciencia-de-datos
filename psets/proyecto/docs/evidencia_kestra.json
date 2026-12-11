@@ -1,0 +1,27 @@
+{
+  "id": "1s1TWqzakvV5s1zKOSmvXM",
+  "namespace": "ciencia.datos",
+  "flowId": "nyc_taxi_integrador",
+  "state": {
+    "current": "SUCCESS",
+    "histories": [
+      {
+        "state": "CREATED",
+        "date": "2026-12-11T19:28:17.32266Z"
+      },
+      {
+        "state": "RUNNING",
+        "date": "2026-12-11T19:28:17.755048Z"
+      },
+      {
+        "state": "SUCCESS",
+        "date": "2026-12-11T19:28:35.24292Z"
+      }
+    ],
+    "duration": "PT17.92026S",
+    "endDate": "2026-12-11T19:28:35.24292Z",
+    "startDate": "2026-12-11T19:28:17.32266Z"
+  },
+  "taskExitCode": 0,
+  "attempts": 1
+}

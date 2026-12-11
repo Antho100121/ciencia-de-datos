@@ -1,5 +1,7 @@
 # Semana 7, Sesión 1: Laboratorio Integrador I, pipeline de datos de un proyecto de principio a fin
 
+**Mi entrega:** [pipeline NYC Taxi completado](../../psets/proyecto/README.md) · [checklist, respuestas y evidencia](../../psets/proyecto/docs/verificacion.md).
+
 > Objetivo de la sesión: integrar contenedores, infraestructura como código, orquestación, warehouse y procesamiento batch/streaming en el pipeline de datos de tu proyecto propio, sin exposición nueva de conceptos.
 
 **Sin lectura nueva esta sesión.** Aprovecha para revisar las lecturas y referencias de las Semanas 3 a 6, y para tener a mano los archivos que ya construiste en cada una.

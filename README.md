@@ -3,14 +3,14 @@
 Repositorio sincronizado con [Yarit012/data-science-end-to-end](https://github.com/Yarit012/data-science-end-to-end), commit `77c40ae`, el 11 de diciembre de 2026.
 
 - [Laboratorios del curso](laboratorios/): estructura completa de la referencia.
-- [Mi laboratorio integrador I](labs/semana-07/laboratorio-integrador-i/): avance propio conservado, todavía incompleto.
+- [Mi laboratorio integrador I](psets/proyecto/README.md): pipeline completo con DuckDB, dbt, Spark, Docker y Kestra; versión anterior de Snowflake conservada en `labs/`.
 - [Mis ejercicios y resultados de las semanas 9 y 10](labs/README.md): entregas propias conservadas.
 - [PSets y proyecto](psets/README.md).
 - Fork: [Antho100121/data-science-end-to-end](https://github.com/Antho100121/data-science-end-to-end).
 
 Se conservan los historiales de ambos repositorios y la licencia MIT del material. Se resolvieron los conflictos de texto que ya estaban presentes en la referencia, conservando el bloque `Updated upstream`, que incluye las instrucciones y dependencias más completas. Las soluciones de la referencia conservan su autoría; incorporarlas no implica haber ejecutado o completado todos los laboratorios.
 
-El integrador de `labs/` tiene sus propias dependencias y usa Snowflake; su ejecución requiere un `.env` local. Sus credenciales no se incluyen en Git. Para las instrucciones generales del curso, consulta el contenido siguiente.
+La entrega del integrador está en `psets/proyecto/`, con DuckDB y sin credenciales de Snowflake. El avance anterior de `labs/` se conserva y tiene dependencias propias. Para las instrucciones generales del curso, consulta el contenido siguiente.
 
 ---
 

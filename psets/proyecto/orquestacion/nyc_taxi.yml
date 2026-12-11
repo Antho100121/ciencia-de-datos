@@ -1,0 +1,42 @@
+id: nyc_taxi_integrador
+namespace: ciencia.datos
+description: Descarga TLC, calidad, DuckDB, dbt y conciliación Spark con la misma imagen.
+concurrency:
+  limit: 1
+  behavior: QUEUE
+inputs:
+  - id: period
+    type: STRING
+    defaults: '2025-01'
+  - id: limit
+    type: INT
+    defaults: 20000
+tasks:
+  - id: pipeline_completo
+    type: io.kestra.plugin.scripts.shell.Commands
+    containerImage: nyc-taxi-integrador:1.0.0
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      pullPolicy: NEVER
+      networkMode: nyc-taxi-integrador
+      volumes: ['nyc-taxi-integrador-data:/app/data']
+    env:
+      DATA_DIR: /app/data
+      PGHOST: postgres
+      PGDATABASE: taxi
+      PGUSER: taxi
+      PGPASSWORD: taxi_local
+      NYC_PERIOD: '{{ inputs.period }}'
+      NYC_LIMIT: '{{ inputs.limit }}'
+    commands:
+      - python /app/pipeline.py --period "$NYC_PERIOD" --limit "$NYC_LIMIT" --postgres
+    retry:
+      type: constant
+      interval: PT30S
+      maxAttempt: 3
+triggers:
+  - id: diario
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: '0 8 * * *'
+    timezone: America/Bogota
+    disabled: true

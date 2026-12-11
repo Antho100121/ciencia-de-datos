@@ -4,7 +4,7 @@
 
 | Semana / sesión | Contenido | Acceso |
 | --- | --- | --- |
-| Semana 07 | Laboratorio integrador I, conservado sin cambios | [Carpeta](semana-07/laboratorio-integrador-i/) |
+| Semana 07 | Laboratorio integrador I completado con DuckDB | [Entrega](../psets/proyecto/README.md) · [Avance Snowflake anterior](semana-07/laboratorio-integrador-i/) |
 | Semana 09, sesión 02 | Ejercicio 2: pipeline completo de features | [Código](semana-09-sesion-02/starter/ejercicio2_pipeline.py) · [Respuestas](semana-09-sesion-02/README.md#ejercicio-2-el-pipeline-completo) |
 | Semana 10, sesión 01 | Ejercicio 2: regularización y comparación de modelos | [Código](semana-10-sesion-01/starter/ejercicio2_regularizacion.py) · [Respuestas](semana-10-sesion-01/README.md#ejercicio-2-regularizar-una-regresión-que-se-sobreajusta) · [Resultados CSV](semana-10-sesion-01/starter/resultados_ejercicio2.csv) |
 
