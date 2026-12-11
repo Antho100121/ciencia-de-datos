@@ -86,6 +86,7 @@ if __name__=='__main__':
         ('semana-12-sesion-02/starter/ejercicio2',['-m','pytest','-q']),
         ('semana-13-sesion-01/starter/ejercicio1',['registrar_modelo.py','32']),
         ('semana-13-sesion-01/starter/ejercicio1',['registrar_modelo.py','64']),
+        ('semana-13-sesion-01/starter/ejercicio1',['registrar_modelo.py','8']),
         ('semana-13-sesion-01/starter/ejercicio1',['promover.py','2']),
         ('semana-13-sesion-01/starter/ejercicio1',['versiones.py']),
         ('semana-13-sesion-01/starter/ejercicio1',['-m','pytest','-q']),

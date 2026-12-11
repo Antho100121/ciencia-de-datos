@@ -1,3 +1,5 @@
+# Scripts de shell con LF también en Windows.
+*.sh text eol=lf
 *.pdf binary
 *.png binary
 *.parquet binary
