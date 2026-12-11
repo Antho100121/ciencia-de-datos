@@ -98,3 +98,16 @@ def test_reconciliation_detects_changed_output():
 def test_period_validation(value):
     with pytest.raises(ValueError):
         period(value)
+
+
+def test_systematic_sample_spans_source_instead_of_first_rows(tmp_path):
+    from ingesta.descargar import download
+    root = data_root(tmp_path)
+    source = pd.concat([rows()] * 11, ignore_index=True).drop(
+        columns=['source_period', 'source_file', 'source_row_number'])
+    source.to_parquet(root / 'downloads' / 'yellow_tripdata_2025-01.parquet', index=False)
+    result = download('2025-01', root, limit=3, sampling='systematic')
+    selected = pd.read_parquet(root / 'raw' / 'yellow_tripdata_2025-01.parquet')
+    assert selected.source_row_number.tolist() == [1, 6, 11]
+    assert result['selected_rows'] == 3 and result['source_rows'] == 11
+    assert result['sampling'] == 'systematic'

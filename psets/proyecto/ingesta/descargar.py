@@ -11,7 +11,7 @@ from urllib3.util.retry import Retry
 from common import BASE_URL, period, save_json
 
 
-def download(month, root, limit=20000):
+def download(month, root, limit=20000, sampling='first'):
     period(month)
     if limit < 0:
         raise ValueError('limit debe ser >= 0; 0 procesa el mes completo')
@@ -37,22 +37,32 @@ def download(month, root, limit=20000):
     parquet = pq.ParquetFile(source)
     available = parquet.metadata.num_rows
     target = available if limit == 0 else min(limit, available)
+    if sampling not in ('first', 'systematic'):
+        raise ValueError('sampling debe ser first o systematic')
+    import numpy as np
+    selected = np.linspace(0, available - 1, target, dtype=int) if sampling == 'systematic' else np.arange(target)
     destination = root / 'raw' / name
     temp = destination.with_suffix('.tmp')
     writer = None
     offset = 0
     try:
         for batch in parquet.iter_batches(batch_size=50000):
-            batch = batch.slice(0, min(len(batch), target - offset))
+            original_size = len(batch)
+            indices = selected[(selected >= offset) & (selected < offset + original_size)]
+            if len(indices) == 0:
+                offset += original_size
+                if offset >= available: break
+                continue
+            batch = batch.take(pa.array(indices - offset))
             table = pa.Table.from_batches([batch])
             table = table.append_column('source_period', pa.array([month] * len(table)))
             table = table.append_column('source_file', pa.array([name] * len(table)))
-            table = table.append_column('source_row_number', pa.array(range(offset + 1, offset + len(table) + 1)))
+            table = table.append_column('source_row_number', pa.array(indices + 1))
             if writer is None:
                 writer = pq.ParquetWriter(temp, table.schema)
             writer.write_table(table)
-            offset += len(table)
-            if offset >= target:
+            offset += original_size
+            if sampling == 'first' and offset >= target:
                 break
     finally:
         if writer is not None:
@@ -65,8 +75,8 @@ def download(month, root, limit=20000):
         for chunk in iter(lambda: stream.read(1024 * 1024), b''):
             digest.update(chunk)
     manifest = dict(period=month, url=url, source_sha256=digest.hexdigest(),
-                    source_rows=available, selected_rows=offset, limit=limit,
-                    sample=offset < available)
+                    source_rows=available, selected_rows=target, limit=limit,
+                    sample=target < available, sampling=sampling)
     save_json(root / 'reports' / f'ingestion_{month}.json', manifest)
     return manifest
 

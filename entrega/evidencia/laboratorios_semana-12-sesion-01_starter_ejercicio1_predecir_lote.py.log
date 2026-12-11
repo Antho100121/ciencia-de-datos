@@ -1,0 +1,7 @@
+Modelo ccd1db082076: 60 viajes leidos de viajes_programados.csv, 60 filas en tarifas_estimadas.csv
+ id_viaje  tarifa_estimada version_modelo
+    90001            27.42   ccd1db082076
+    90002            40.48   ccd1db082076
+    90003             6.37   ccd1db082076
+    90004             7.25   ccd1db082076
+    90005            40.34   ccd1db082076

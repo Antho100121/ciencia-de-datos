@@ -1,0 +1,11 @@
+            viajes    mae  pagan_20_mas  ajustar  retirar  decision
+semana                                                             
+2026-11-02     291  1.179         0.027    False    False  mantener
+2026-11-09     318  1.340         0.060    False    False  mantener
+2026-11-16     308  4.292         0.471     True    False   ajustar
+2026-11-23     239  4.304         0.464     True     True   retirar
+
+Antes del 2026-11-16, pagan mas de 20% sobre lo estimado: 0.044 del total
+             viajes  pagan_20_mas
+zona_origen                      
+Harlem           39         0.103

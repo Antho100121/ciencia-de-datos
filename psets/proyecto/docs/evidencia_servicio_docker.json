@@ -1,0 +1,21 @@
+{
+  "entrada": {
+    "pickup_datetime": "2025-01-20T12:00:00",
+    "dropoff_location_id": 101,
+    "passenger_count": 1,
+    "trip_distance": 3.5,
+    "pickup_location_id": 100
+  },
+  "respuesta": {
+    "id_prediccion": "0138ea674f454717af31ecbfbc53c45f",
+    "tarifa_estimada": 22.26,
+    "version_modelo": "2"
+  },
+  "salud": {
+    "estado": "ok",
+    "modelo_cargado": true,
+    "version_modelo": "2",
+    "run_id": "f4f711aae3d24ab69921f2d4dbf8ff4d"
+  },
+  "url": "http://127.0.0.1:8011/predecir"
+}

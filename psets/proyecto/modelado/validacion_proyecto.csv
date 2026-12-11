@@ -1,0 +1,13 @@
+modelo,esquema,pliegue,mae
+gradient boosting,temporal,1,2.1692925898218243
+gradient boosting,temporal,2,2.283356949057157
+gradient boosting,temporal,3,2.338884371956121
+gradient boosting,aleatorio,1,2.377211876827582
+gradient boosting,aleatorio,2,2.402632125536355
+gradient boosting,aleatorio,3,2.2647919028144035
+red neuronal,temporal,1,2.4253381395774327
+red neuronal,temporal,2,2.40121624738838
+red neuronal,temporal,3,2.546151007880876
+red neuronal,aleatorio,1,2.4568481608538275
+red neuronal,aleatorio,2,2.5281810991961113
+red neuronal,aleatorio,3,2.3914003985919434

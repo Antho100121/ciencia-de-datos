@@ -1,6 +1,6 @@
 # NYC Yellow Taxi — Laboratorio integrador I
 
-Pipeline batch de viajes pagados: descarga NYC TLC, registra la ingesta en PostgreSQL, limpia el histórico, carga DuckDB, construye modelos de dbt y concilia agregados diarios con Spark. Permite revisar volumen y recaudación para planificación operativa. Es la entrega de datos de la semana 7; no incluye un modelo predictivo entrenado.
+Pipeline batch de viajes pagados: descarga NYC TLC, registra la ingesta en PostgreSQL, limpia el histórico, carga DuckDB, construye modelos de dbt y concilia agregados diarios con Spark. Permite revisar volumen y recaudación para planificación operativa. Incluye la entrega de datos de la semana 7 y su ampliación con modelo de auditoría, servicio versionado y monitoreo de las semanas 8 a 15.
 
 Sigue el [enunciado del integrador](../../laboratorios/semana-07-sesion-01/README.md). El avance anterior de Snowflake se conserva en [`labs/semana-07/laboratorio-integrador-i`](../../labs/semana-07/laboratorio-integrador-i/); no es una dependencia de esta entrega.
 
@@ -91,3 +91,62 @@ dbt test --project-dir warehouse/dbt --profiles-dir warehouse/dbt
 ## Streaming
 
 No se implementa: la fuente publica archivos mensuales y la decisión es planificación histórica diaria. Un broker no haría más recientes esos datos. Spark y DuckDB leen el mismo histórico limpio y comparan exactamente conteos y centavos por fecha.
+
+## Integrador II: modelado, servicio y monitoreo
+
+Entrega completa y evidencia: [índice](../../entrega/README.md). Se conserva la versión Snowflake histórica en `labs/`; esta entrega usa DuckDB según el enunciado.
+
+Para modelar se usa una muestra sistemática de 20.000 filas a lo largo de enero de 2025, no solo los primeros viajes del mes. El manifiesto registra posiciones originales, método y SHA-256. Es una muestra histórica, no representa todos los meses. El objetivo es auditar la tarifa **al cerrar el viaje**: la distancia observada está disponible en ese momento.
+
+Desde la raíz instala `pip install -r entrega/requirements.txt`. Desde `psets/proyecto`, con Java 17 y MLflow en ejecución:
+
+```bash
+python pipeline.py --period 2025-01 --limit 20000 --sampling systematic
+# En otra terminal: mlflow server --host 127.0.0.1 --port 5050
+# Define MLFLOW_TRACKING_URI=http://127.0.0.1:5050
+python -m modelado.entrenar
+python -m servicio.registrar_modelo
+# Usa la versión devuelta por el comando anterior (un registro nuevo empieza en 1):
+python -m servicio.promover 1
+python -m servicio.exportar_modelo
+python -m monitoreo.simular
+python -m monitoreo.validar_servicio
+python -m pytest -q
+uvicorn servicio.api:app --port 8011
+```
+
+Los seis notebooks de `modelado/` contienen exploración, features, comparación de cuatro familias, red neuronal frente a LLM, MLflow y validación temporal. Al repetir `experimentos_proyecto.ipynb` se crean nuevas corridas: vuelve a registrar, promover y exportar antes de servirlas. No se suben los pesos ni el registro MLflow: se regeneran con estos comandos.
+
+```bash
+docker build -f servicio/Dockerfile -t nyc-taxi-auditoria:1.0.0 .
+docker run --rm -p 8011:8000 nyc-taxi-auditoria:1.0.0
+python docs/generar_reportes.py
+```
+
+Resultados y decisiones: [modelo](docs/decision_modelo.md), [despliegue](docs/despliegue.md), [monitoreo](docs/monitoreo.md), [retirada](docs/criterio_retirada.md), [presentación técnica](docs/resultados_tecnico.pdf), [presentación ejecutiva](docs/resultados_ejecutivo.pdf). Los números del Integrador I en `docs/verificacion.md` corresponden a la muestra inicial; el modelo y los nuevos informes corresponden a la muestra sistemática. Los escenarios de deriva y de costo son simulaciones explícitas.
+
+## Cómo entrenar y evaluar el modelo
+
+`modelado/pipeline_proyecto.py` lee `data/processed/viajes_limpios.parquet`. Ordena por fecha y trip_id; reserva el 20% final (3.746 filas) y aprende la preparación en las 14.982 filas anteriores. Las tres particiones de CV solo usan entrenamiento. Orden de notebooks: explorar, features, modelos, comparar, experimentos, validación. Los notebooks importan la preparación común. Desde `modelado/`, `python pipeline_proyecto.py` imprime el contrato, la huella y los tamaños.
+
+## Modelo final
+
+Gradient boosting, corrida `f4f711aae3d24ab69921f2d4dbf8ff4d`; MAE final 2,3217 USD frente a 9,4338 de la mediana. CV temporal 2,2638 ± 0,0706. La selección usa CV y el bloque final se conserva para evaluación. La muestra y los parámetros están en `docs/modelo.json`.
+
+## Cómo correr el servicio
+
+Sigue primero el entrenamiento, registro, promoción y exportación descritos arriba. La imagen verificada carga la versión 2 de la corrida final; un registro nuevo tendrá sus propios números. Con el contenedor en el puerto 8011:
+
+```bash
+curl -X POST http://localhost:8011/predecir -H "Content-Type: application/json" -d '{"pickup_datetime":"2025-01-20T12:00:00","trip_distance":3.5,"passenger_count":1,"pickup_location_id":100,"dropoff_location_id":101}'
+```
+
+Respuesta verificada: `{"id_prediccion":"<id generado>","tarifa_estimada":22.26,"version_modelo":"2"}`. El identificador cambia en cada petición.
+
+El patrón operativo es batch nocturno de viajes terminados, con ventana propuesta de 24 horas. Para un CSV con `pickup_datetime`, `trip_distance` (millas), `passenger_count`, `pickup_location_id` y `dropoff_location_id`:
+
+```bash
+python -m servicio.predecir_lote viajes_terminados.csv tarifas_auditadas.csv
+```
+
+La salida conserva trip_id si existe, fila de entrada, versión y run_id. El batch y la API usan la misma preparación y el mismo artefacto exportado. [Evidencia batch](docs/evidencia_batch.json).

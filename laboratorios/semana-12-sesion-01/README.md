@@ -1,5 +1,8 @@
 # Semana 12, Sesión 1: Patrones de despliegue: ¿batch u online?
 
+> Entrega individual asistida. Las salidas se ejecutaron y se conservan; no se simulan intervenciones o conversaciones de clase.
+
+
 > Objetivo de la sesión: elegir entre servir el modelo de tu proyecto en modalidad batch o en modalidad online, justificando la decisión según la latencia que exige el caso de uso propuesto, y proteger con pruebas automáticas, que corren en cada cambio, el código que lo sirve.
 
 **Lectura previa de esta sesión:** ["MLOps: Batch vs Online ML Systems"](https://medium.com/mlops-republic/mlops-batch-vs-online-ml-system-cbacee834837), MLOps Republic.
@@ -24,17 +27,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué distingue un sistema de predicción batch de uno online? Da un ejemplo de cada uno.**
 
-_(tu respuesta)_
+Batch calcula un conjunto conocido con anticipación y guarda resultados; online responde a cada solicitud. Ejemplos: reservas del día siguiente frente a evaluación de un pago al cobrar.
 
 **¿Qué limitación tiene el sistema batch que el online resuelve, y qué cuesta resolverla?**
 
-_(tu respuesta)_
+Online cubre casos nuevos sin tabla precalculada, a cambio de disponibilidad, latencia, validación y operación de un servicio.
 
 ## Pregunta de apertura
 
 La app de taxis usa dos modelos: uno estima la tarifa antes de pedir el viaje, otro decide si un pago es fraude. ¿Alguno de los dos se podría calcular una vez por noche para todos los casos posibles? ¿Cuál tiene que responder en el momento, y en cuánto tiempo?
 
-_(tu respuesta)_
+Las reservas conocidas pueden puntuarse de noche. Un destino espontáneo y un pago que debe frenarse requieren respuesta interactiva; un objetivo operativo ilustrativo sería menos de 100 ms para el modelo.
 
 ## Ejercicio 1: la tarifa de los viajes programados, por lotes
 
@@ -50,37 +53,37 @@ pytest -v
 
 **Respuesta 1 (antes de los TODO):** sin resolver, `predecir_lote.py` escribe una tabla con una sola columna, y `pytest` dice `1 failed, 2 passed`. ¿Cómo pueden pasar dos pruebas si el script no estima ninguna tarifa?
 
-_(tu respuesta)_
+Las dos pruebas vacías no tienen asserts y no pueden fallar aunque el resultado sea absurdo. Se completaron las verificaciones de filas, orden y nulos.
 
 **Respuesta 2 (TODO 1 y 2):** 4 de los 60 viajes no tienen pasajeros y 2 no tienen método de pago. ¿Esperas que el script falle en esos viajes, que los salte, o que les estime una tarifa? ¿Por qué?
 
-_(tu respuesta)_
+Se estiman: el pipeline ya incluye imputación aprendida en entrenamiento. No se borran filas ni se reajusta el imputador con los viajes nuevos.
 
 **Respuesta 3 (TODO 3):** todas las filas de la tabla llevan la misma `version_modelo`. ¿Para qué guardarla en cada fila?
 
-_(tu respuesta)_
+Permite atribuir cada estimación cuando se mezclen lotes o se reentrene. El archivo puede viajar separado del log de ejecución.
 
 **Respuesta 4 (TODO 4 y 5):** antes de escribir las dos pruebas, ¿qué cambio en `predecir_lote.py` haría fallar la del `TODO 4`? ¿Y la del `TODO 5`?
 
-_(tu respuesta)_
+Eliminar o reordenar filas rompe la prueba del TODO 4; devolver nulos o una versión distinta rompe la del TODO 5.
 
 **Lo que mostró el lote:**
 
-_(anota la versión del modelo, la tarifa más baja, la más alta, y qué tarifa recibieron los viajes sin pasajeros)_
+60 viajes, versión `ccd1db082076`, tarifas entre 4.67 y 70.26. Viajes sin pasajeros: 90023 -> 33.94, 90024 -> 29.88, 90025 -> 25.80, 90048 -> 17.58 USD.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+Actividad individual asistida; no se inventa voto de una clase presencial ni opciones no incluidas en el README.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+La evidencia debe corresponder a la decisión real y su costo, con datos independientes y pruebas que puedan fallar.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+No hubo discusión en pareja en esta ejecución. La reflexión corresponde a una revisión individual con evidencia de código.
 
 ## Ejercicio 2: la cola de revisión de fraude
 
@@ -88,19 +91,19 @@ Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). Cada 
 
 **Respuesta 1:** ¿cuántos pagos quedaron en la cola de revisión? ¿Cuántos fraudes esperarías encontrar en los 300 pagos, si la proporción es la de la Semana 11?
 
-_(tu respuesta)_
+Quedaron 26 pagos en revisión al umbral 0,10. Con una proporción cercana al 5%, en 300 pagos esperaría unos 15 fraudes en total, no que los 26 alertados sean todos fraude.
 
 **Respuesta 2:** este modelo corre por lotes, una vez al día. ¿Qué pierde la empresa por no evaluar cada pago en el momento en que ocurre? ¿Qué tendría que pasar con la revisión para que eso importe?
 
-_(tu respuesta)_
+Pierde la posibilidad de frenar un cobro antes de autorizarlo. Importa si el proceso de revisión puede actuar a tiempo; una revisión posterior sirve para otro objetivo.
 
 **Respuesta 3:** la prueba de la cola de revisión arma su propia tabla de cuatro pagos con probabilidades escritas a mano, en vez de usar el modelo. ¿Qué gana la prueba con eso?
 
-_(tu respuesta)_
+Aísla la regla de filtrado, el orden y el límite inclusivo de 0,10, sin depender de un entrenamiento ni de sus probabilidades.
 
 **Si terminas antes:** sube `UMBRAL` a 0.50 y vuelve a correr `puntuar_pagos.py`. ¿Cuántos pagos quedan en la cola? ¿Siguen pasando todas las pruebas? ¿Por qué?
 
-_(tu respuesta)_
+Con 0,50 quedan 13 pagos. Las pruebas siguen pasando porque validan funciones y usan un umbral explícito, no la constante de un lote concreto.
 
 ## Ejercicio 3: el despliegue y las pruebas de tu proyecto
 
@@ -131,15 +134,15 @@ El archivo [`.github/workflows/pruebas.yml`](../../.github/workflows/pruebas.yml
 
 **Pega el enlace a la ejecución de GitHub Actions donde pasan tus pruebas:**
 
-_(tu respuesta)_
+[Ejecuciones verificadas de Actions](../../entrega/CI.md) y [workflow del fork](https://github.com/Antho100121/data-science-end-to-end/actions/workflows/pruebas.yml). La entrega exige la ejecución final verde, no solo el archivo YAML.
 
 **¿Qué patrón elegiste para tu proyecto, y qué número de latencia lo decide?**
 
-_(tu respuesta)_
+Auditoría batch de los cobros cerrados con ventana propuesta de 24 horas. La API reutiliza el modelo para consultas; no se promete cotización previa con distancia observada.
 
 **Rompe a propósito una de tus pruebas (cambia un valor esperado), haz push y mira qué pasa en GitHub. Después arréglala. ¿Qué te dijo GitHub, y dónde lo viste?**
 
-_(tu respuesta)_
+Se publicó un assert intencionalmente falso en una rama separada: GitHub marcó failure. Se retiró el fallo y se repitió la ejecución. Los enlaces están en entrega/CI.md; el fallo no se introduce en la rama de entrega.
 
 ## Antes de la próxima sesión
 
@@ -147,4 +150,4 @@ _(tu respuesta)_
 
 Hoy la app lee las tarifas de una tabla calculada de noche. Pero cuando un pasajero escribe un destino que no estaba reservado, no hay ninguna fila que leer. ¿Qué tendría que existir para que la app le pregunte al modelo en ese momento, y qué le mandaría?
 
-_(tu respuesta)_
+Una API con contrato validado, que reciba fecha, origen, destino y distancia estimada disponible antes del viaje, calcule features y devuelva tarifa y versión.

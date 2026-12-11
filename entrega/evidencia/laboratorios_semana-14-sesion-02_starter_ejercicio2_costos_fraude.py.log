@@ -1,0 +1,9 @@
+            fraudes  no_detectados  falsas_alarmas  costo_fraude  costo_revisiones  costo_total
+semana                                                                                         
+2026-11-02       73             17              49           680               147          827
+2026-11-09       72             19              49           760               147          907
+2026-11-16       76             55              53          2200               159         2359
+
+Costo de una semana normal: 867 dolares
+La semana del 2026-11-16, el fraude que no detectamos y las revisiones costaron 2359 dolares, 2.7 veces una semana normal.
+Un mes asi, comparado con uno normal: 5968 dolares mas

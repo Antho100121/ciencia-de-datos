@@ -1,0 +1,5 @@
+hotel.duckdb: 119208 reservas
+      periodo  reservas  tasa_cancelacion primera_fecha ultima_fecha
+entrenamiento     78589             0.362    2015-07-01   2016-12-31
+   validacion     18442             0.365    2017-01-01   2017-04-30
+   produccion     22177             0.406    2017-05-01   2017-08-31

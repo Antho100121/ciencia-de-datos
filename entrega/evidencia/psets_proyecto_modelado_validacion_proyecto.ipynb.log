@@ -1,0 +1,24 @@
+           modelo   esquema  pliegue      mae
+gradient boosting  temporal        1 2.169293
+gradient boosting  temporal        2 2.283357
+gradient boosting  temporal        3 2.338884
+gradient boosting aleatorio        1 2.377212
+gradient boosting aleatorio        2 2.402632
+gradient boosting aleatorio        3 2.264792
+     red neuronal  temporal        1 2.425338
+     red neuronal  temporal        2 2.401216
+     red neuronal  temporal        3 2.546151
+     red neuronal aleatorio        1 2.456848
+     red neuronal aleatorio        2 2.528181
+     red neuronal aleatorio        3 2.391400
+                                 mean       std
+modelo            esquema                      
+gradient boosting aleatorio  2.348212  0.073353
+                  temporal   2.263845  0.086463
+red neuronal      aleatorio  2.458810  0.068411
+                  temporal   2.457568  0.077657
+           modelo  mae_prueba  costo_asimetrico  cv_media  cv_desviacion
+       linea base    9.433809         17.009092  8.792223       0.237056
+            ridge    2.719625          4.204255  2.643397       0.088413
+gradient boosting    2.321657          3.590164  2.263845       0.070597
+     red neuronal    2.443875          3.751921  2.457568       0.063407

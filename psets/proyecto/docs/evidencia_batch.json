@@ -1,0 +1,31 @@
+{
+  "filas": 20,
+  "version_modelo": "2",
+  "run_id": "f4f711aae3d24ab69921f2d4dbf8ff4d",
+  "coincide_modelo_exportado": true,
+  "conserva_trip_id": true,
+  "rechaza_lote_vacio": true,
+  "salidas": [
+    {
+      "fila_entrada": 1,
+      "tarifa_estimada": 7.33,
+      "version_modelo": "2",
+      "run_id": "f4f711aae3d24ab69921f2d4dbf8ff4d",
+      "trip_id": "4c09a97daaa118bc533af83d28ac0db731bdd56c938d9295feb0554f8368137b"
+    },
+    {
+      "fila_entrada": 2,
+      "tarifa_estimada": 15.92,
+      "version_modelo": "2",
+      "run_id": "f4f711aae3d24ab69921f2d4dbf8ff4d",
+      "trip_id": "0b7748277c3720b8a5c9bad71fc26f7197784f4cfda8cf3f8f096466541bca73"
+    },
+    {
+      "fila_entrada": 3,
+      "tarifa_estimada": 11.32,
+      "version_modelo": "2",
+      "run_id": "f4f711aae3d24ab69921f2d4dbf8ff4d",
+      "trip_id": "bf93178cd68493bdee19dfe6074437161e8badd11df86432f72e38c7967d26fb"
+    }
+  ]
+}

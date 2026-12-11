@@ -1,0 +1,218 @@
+[
+  {
+    "label": "laboratorios_semana-09-sesion-02_starter_ejercicio1_fuga.py",
+    "exit_code": 0,
+    "seconds": 1.91,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-09-sesion-02_starter_ejercicio2_pipeline.py",
+    "exit_code": 0,
+    "seconds": 2.03,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-12-sesion-01_starter_ejercicio1_entrenar.py",
+    "exit_code": 0,
+    "seconds": 5.73,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-12-sesion-01_starter_ejercicio1_predecir_lote.py",
+    "exit_code": 0,
+    "seconds": 1.84,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-12-sesion-01_starter_ejercicio1_-m_pytest_-q",
+    "exit_code": 0,
+    "seconds": 2.12,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-12-sesion-01_starter_ejercicio2_entrenar_fraude.py",
+    "exit_code": 0,
+    "seconds": 2.28,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-12-sesion-01_starter_ejercicio2_puntuar_pagos.py",
+    "exit_code": 0,
+    "seconds": 1.66,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-12-sesion-01_starter_ejercicio2_comprobar.py",
+    "exit_code": 0,
+    "seconds": 2.08,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-12-sesion-01_starter_ejercicio2_-m_pytest_-q",
+    "exit_code": 0,
+    "seconds": 1.86,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-12-sesion-02_starter_ejercicio1_entrenar.py",
+    "exit_code": 0,
+    "seconds": 5.38,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-12-sesion-02_starter_ejercicio1_-m_pytest_-q",
+    "exit_code": 0,
+    "seconds": 2.88,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-12-sesion-02_starter_ejercicio2_entrenar_fraude.py",
+    "exit_code": 0,
+    "seconds": 2.64,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-12-sesion-02_starter_ejercicio2_comprobar.py",
+    "exit_code": 0,
+    "seconds": 2.41,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-12-sesion-02_starter_ejercicio2_-m_pytest_-q",
+    "exit_code": 0,
+    "seconds": 2.89,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-01_starter_ejercicio1_registrar_modelo.py_32",
+    "exit_code": 0,
+    "seconds": 12.23,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-01_starter_ejercicio1_registrar_modelo.py_64",
+    "exit_code": 0,
+    "seconds": 11.95,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-01_starter_ejercicio1_promover.py_2",
+    "exit_code": 0,
+    "seconds": 2.89,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-01_starter_ejercicio1_versiones.py",
+    "exit_code": 0,
+    "seconds": 2.7,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-01_starter_ejercicio1_-m_pytest_-q",
+    "exit_code": 0,
+    "seconds": 2.86,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-01_starter_ejercicio2_ciclo_fraude.py",
+    "exit_code": 0,
+    "seconds": 16.89,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-01_starter_ejercicio2_comprobar.py",
+    "exit_code": 0,
+    "seconds": 11.17,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-02_starter_ejercicio1_entrenar.py",
+    "exit_code": 0,
+    "seconds": 4.7,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-02_starter_ejercicio1_simular_noviembre.py",
+    "exit_code": 0,
+    "seconds": 15.17,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-02_starter_ejercicio1_desempeno.py",
+    "exit_code": 0,
+    "seconds": 0.77,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-02_starter_ejercicio1_-m_pytest_-q",
+    "exit_code": 0,
+    "seconds": 2.59,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-02_starter_ejercicio2_monitoreo_fraude.py",
+    "exit_code": 0,
+    "seconds": 0.84,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-13-sesion-02_starter_ejercicio2_comprobar.py",
+    "exit_code": 0,
+    "seconds": 0.75,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-14-sesion-01_starter_ejercicio2_entrenar.py",
+    "exit_code": 0,
+    "seconds": 4.7,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-14-sesion-01_starter_ejercicio2_comprobar.py",
+    "exit_code": 0,
+    "seconds": 0.23,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-14-sesion-01_starter_ejercicio2_simular_semanas.py",
+    "exit_code": 0,
+    "seconds": 12.33,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-14-sesion-02_starter_ejercicio1_graficos_tarifa.py",
+    "exit_code": 0,
+    "seconds": 1.48,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-14-sesion-02_starter_ejercicio2_costos_fraude.py",
+    "exit_code": 0,
+    "seconds": 0.75,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-14-sesion-02_starter_ejercicio2_comprobar.py",
+    "exit_code": 0,
+    "seconds": 0.77,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-15-sesion-01_starter_ejercicio1_criterio_retirada.py",
+    "exit_code": 0,
+    "seconds": 0.73,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-15-sesion-01_starter_ejercicio2_criterio_fraude.py",
+    "exit_code": 0,
+    "seconds": 0.77,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-15-sesion-01_starter_ejercicio2_comprobar.py",
+    "exit_code": 0,
+    "seconds": 0.73,
+    "checks_ok": true
+  }
+]

@@ -1,0 +1,4 @@
+Entrenamiento: 78589 reservas. Validacion: 18442 reservas.
+ linea-base: umbral 0.55, costo 444600 euros, recall 0.4961, precision 0.864
+     bosque: umbral 0.5, costo 421900 euros, recall 0.5806, precision 0.8487
+ sin modelo: 673600 euros (no se sobrevende ninguna habitacion)

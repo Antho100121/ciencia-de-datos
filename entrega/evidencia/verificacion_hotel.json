@@ -1,0 +1,44 @@
+[
+  {
+    "label": "laboratorios_semana-15-sesion-02_starter_cargar.py",
+    "exit_code": 0,
+    "seconds": 1.03,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-15-sesion-02_starter_entrenar.py",
+    "exit_code": 0,
+    "seconds": 22.16,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-15-sesion-02_starter_registrar.py",
+    "exit_code": 0,
+    "seconds": 2.5,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-15-sesion-02_starter_puntuar_semana.py_2017-08-07",
+    "exit_code": 0,
+    "seconds": 3.28,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-15-sesion-02_starter_monitorear.py",
+    "exit_code": 0,
+    "seconds": 3.89,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-15-sesion-02_starter_comprobar.py",
+    "exit_code": 0,
+    "seconds": 3.64,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-15-sesion-02_starter_-m_pytest_-q",
+    "exit_code": 0,
+    "seconds": 2.77,
+    "checks_ok": true
+  }
+]

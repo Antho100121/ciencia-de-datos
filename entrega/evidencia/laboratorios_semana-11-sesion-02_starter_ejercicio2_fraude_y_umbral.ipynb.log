@@ -1,0 +1,49 @@
+Pagos: 6000  fraudes: 295  (4.9%)
+
+Pliegue 1: 59 fraudes de 1200
+Pliegue 2: 59 fraudes de 1200
+Pliegue 3: 59 fraudes de 1200
+Pliegue 4: 59 fraudes de 1200
+Pliegue 5: 59 fraudes de 1200
+
+linea base           accuracy 0.9508   recall 0.0000   precision 0.0000
+
+C:\Users\HOME\Documents\Codex\2026-12-11\teng\work\integrador-venv\lib\site-packages\sklearn\metrics\_classification.py:1531: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+C:\Users\HOME\Documents\Codex\2026-12-11\teng\work\integrador-venv\lib\site-packages\sklearn\metrics\_classification.py:1531: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+C:\Users\HOME\Documents\Codex\2026-12-11\teng\work\integrador-venv\lib\site-packages\sklearn\metrics\_classification.py:1531: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+C:\Users\HOME\Documents\Codex\2026-12-11\teng\work\integrador-venv\lib\site-packages\sklearn\metrics\_classification.py:1531: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+C:\Users\HOME\Documents\Codex\2026-12-11\teng\work\integrador-venv\lib\site-packages\sklearn\metrics\_classification.py:1531: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", len(result))
+
+logistica            accuracy 0.9613   recall 0.2576   precision 0.8652
+
+gradient boosting    accuracy 0.9712   recall 0.4610   precision 0.9051
+           modelo  accuracy  recall  precision
+       linea base    0.9508  0.0000     0.0000
+        logistica    0.9613  0.2576     0.8652
+gradient boosting    0.9712  0.4610     0.9051
+
+Matriz de confusión, umbral 0.5:
+               Predicho legítimo  Predicho fraude
+Real legítimo               5691               14
+Real fraude                  159              136
+
+Umbral 0.05: fraudes no detectados=100, falsas alarmas=588, costo=$5764
+Umbral 0.10: fraudes no detectados=122, falsas alarmas=222, costo=$5546
+Umbral 0.15: fraudes no detectados=135, falsas alarmas=121, costo=$5763
+Umbral 0.20: fraudes no detectados=145, falsas alarmas=75, costo=$6025
+Umbral 0.30: fraudes no detectados=150, falsas alarmas=39, costo=$6117
+Umbral 0.50: fraudes no detectados=159, falsas alarmas=14, costo=$6402
+
+Umbral elegido: 0.1
+Costo mínimo: $5546
+
+Paso 1: OK
+Paso 2: OK
+Paso 3: OK
+Paso 4: OK
+Paso 5: OK

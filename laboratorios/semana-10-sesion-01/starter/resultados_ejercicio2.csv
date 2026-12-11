@@ -1,0 +1,5 @@
+modelo,mae_entrenamiento,mae_prueba,brecha,segundos
+linea base,13.1998,12.5308,-0.669,0.009
+lineal grado 3,0.8957,1745762890.7628,1745762889.8671,3.873
+ridge grado 3,1.0272,1.3209,0.2938,0.769
+gradient boosting,1.0705,1.2754,0.2048,0.246

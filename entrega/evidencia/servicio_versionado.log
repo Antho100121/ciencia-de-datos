@@ -1,0 +1,12 @@
+INFO:     Started server process [40964]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8014 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59228 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59230 - "GET /salud HTTP/1.1" 200 OK
+INFO:     Started server process [15252]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8014 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59242 - "GET /salud HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59248 - "POST /predecir HTTP/1.1" 200 OK

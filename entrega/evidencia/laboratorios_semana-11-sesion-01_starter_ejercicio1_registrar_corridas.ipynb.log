@@ -1,0 +1,18 @@
+Entrenamiento: (2380, 10) Prueba: (595, 10)
+
+Huella de viajes_features.csv: cc636c7813cf
+
+Registro de MLflow: http://127.0.0.1:5051
+
+Experimento: tarifa-taxis
+
+bosque aleatorio     division 42   entrenamiento  0.4739   prueba  1.3016
+
+gradient boosting    division 42   entrenamiento  1.0705   prueba  1.2754
+
+gradient boosting    division  7   entrenamiento  1.0793   prueba  1.1867
+
+                          run_id tags.mlflow.runName params.semilla_division params.huella_datos params.n_estimators  metrics.mae_prueba  metrics.segundos
+88818d83cc99437ea83bf7329d77dd5d   gradient boosting                       7        cc636c7813cf                 100            1.186727          0.250025
+6aede0e1266e4af6b88ccf9170fdbb39   gradient boosting                      42        cc636c7813cf                 100            1.275352          0.244383
+dde3593aa24d4acaa33ef54788f6c815    bosque aleatorio                      42        cc636c7813cf                 200            1.301589          1.439228

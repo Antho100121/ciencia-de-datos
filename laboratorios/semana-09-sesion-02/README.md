@@ -1,5 +1,8 @@
 # Semana 9, Sesión 2: Pipeline reproducible de features
 
+> Entrega individual asistida con código y salidas ejecutadas. No se simulan intervenciones de clase. Los números corresponden a la evidencia enlazada; las lecturas se distinguen de las conclusiones propias.
+
+
 > Objetivo de la sesión: construir un pipeline de transformación reproducible con scikit-learn (imputación, codificación, escalado) para el dataset de tu proyecto, que evite la fuga de información entre entrenamiento y validación.
 
 **Lectura previa de esta sesión:** ["The Dreaded Antagonist: Data Leakage in Machine Learning"](https://towardsdatascience.com/the-dreaded-antagonist-data-leakage-in-machine-learning-5f08679852cc/), Towards Data Science.
@@ -24,17 +27,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué es la fuga de información, y por qué un modelo con fuga puede verse excelente en la evaluación y fallar en producción?**
 
-_(tu respuesta)_
+Hay fuga cuando el entrenamiento recibe información del objetivo, del futuro o del conjunto reservado que no estaría disponible en uso real. La evaluación deja de simular la decisión de producción.
 
 **El artículo describe varias formas en que se produce una fuga. ¿Cuál de ellas viste la sesión pasada con la duración del viaje?**
 
-_(tu respuesta)_
+La duración real es una feature posterior al momento de cotizar: fuga temporal o de disponibilidad.
 
 ## Pregunta de apertura
 
 Para escalar la distancia, le restas la media y la divides por la desviación estándar. ¿Con qué viajes calculas esa media: con todos, o solo con los de entrenamiento? ¿Cambia algo?
 
-_(tu respuesta)_
+Solo con entrenamiento, dentro de un Pipeline que se vuelva a ajustar en cada pliegue.
 
 ## Ejercicio 1: encontrar y corregir la fuga
 
@@ -47,33 +50,33 @@ python3 ejercicio1_fuga.py
 
 **Respuesta 1, antes de ver la solución:** en la versión del compañero, ¿en qué línea entra el conjunto de prueba al entrenamiento? ¿Qué número de la salida lo delata?
 
-_(tu respuesta)_
+En fit_transform sobre todo X antes de dividir. El escalador informa 2.975 filas vistas, no las 2.380 de entrenamiento.
 
 **Respuesta 2 (TODO 1 y 3):** sin resolver, la versión correcta dice que tiene 2975 filas de prueba. ¿Qué está midiendo ese error, si prueba y entrenamiento son las mismas filas?
 
-_(tu respuesta)_
+Es error de resustitución sobre las mismas filas, no una medida de generalización a viajes nuevos.
 
 **Respuesta 3:** ¿cuánto esperas que cambie el error absoluto medio en prueba al corregir la fuga? Si casi no cambia, ¿significa que no había fuga?
 
-_(tu respuesta)_
+Puede cambiar poco: 2,5375 frente a 2,5373 en esta regresión. Eso no hace válida la fuga; el procedimiento debe excluir la prueba.
 
 **Lo que confirmó la salida, TODO por TODO:**
 
-_(anota las filas que vio cada escalador y los dos errores)_
+Escalador con fuga: 2.975 filas y MAE 2,5375; correcto: 2.380 filas y MAE 2,5373. La prueba tiene 595 filas. [Salida ejecutada](../../entrega/evidencia/laboratorios_semana-09-sesion-02_starter_ejercicio1_fuga.py.log).
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+Actividad individual asistida; no se inventa un voto de una clase presencial ni opciones que el README no reproduce.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+La decisión debe apoyarse en una prueba independiente y en el costo del error; una métrica aislada o una salida sin asserts no alcanza.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+No hubo discusión en pareja durante esta ejecución. La conclusión es una revisión individual a partir del código y la evidencia guardada.
 
 ## Ejercicio 2: el pipeline completo
 
@@ -85,15 +88,15 @@ python3 ejercicio2_pipeline.py
 
 **Respuesta 1:** ¿cuántas columnas quedan después de preparar los datos? Explica de dónde sale ese número a partir de los tres grupos de columnas.
 
-_(tu respuesta)_
+25 columnas: dos numéricas, cinco features ya listas y 18 one-hot de origen, destino y método de pago.
 
 **Respuesta 2:** ¿las medianas que aprendió el imputador coinciden con las de entrenamiento o con las de todo el dataset? ¿Qué demuestra eso?
 
-_(tu respuesta)_
+Coinciden con las medianas del entrenamiento. Las cinco comprobaciones originales confirman que fit no vio el bloque reservado.
 
 **Respuesta 3:** ¿qué le pasa al viaje desde el Bronx? ¿Qué habría pasado con `pd.get_dummies` aplicado por separado a ese viaje?
 
-_(tu respuesta)_
+Bronx se acepta por handle_unknown=ignore; la categoría nueva no rompe el ancho del vector. get_dummies separado puede generar columnas incompatibles con entrenamiento.
 
 ## Ejercicio 3: el pipeline de tu proyecto, como script
 
@@ -111,13 +114,13 @@ Copia de tu notebook de la sesión pasada solo las líneas que construyen tus 2 
 
 Escribe qué columnas son numéricas, cuáles categóricas y cuáles ya están listas, y cuál es el objetivo. Deja fuera toda columna que no exista al momento de predecir.
 
-_(tu clasificación)_
+Mi objetivo es fare_amount; numéricas: distancia observada, pasajeros, hora_sin, hora_cos y fin de semana; categóricas: zona de origen y destino. Excluyo tarifa, total y derivados del cobro. La tarea es auditoría al cierre, no cotización previa.
 
 ### Paso 3: decide cómo dividir (5 minutos)
 
 ¿Tu modelo predice el futuro a partir de filas con fecha? Si sí, divide por fecha dentro de `cargar_y_dividir`; si no, al azar. Justifica.
 
-_(tu decisión)_
+Divido cronológicamente 80/20 y uso CV temporal en entrenamiento porque se auditan viajes posteriores. No mezclo filas futuras para aprender preparación ni seleccionar el candidato.
 
 ### Paso 4: corre el script (10 minutos)
 
@@ -129,7 +132,7 @@ python3 pipeline_proyecto.py
 
 Si corre de principio a fin en una terminal nueva, sin el notebook abierto, otro código ya lo puede importar. Anota la forma de los conjuntos de entrenamiento y prueba ya preparados, y la lista de columnas que produce.
 
-_(lo que imprimió tu script)_
+La forma y nombres completos se imprimen en [pipeline_proyecto.py](../../psets/proyecto/modelado/pipeline_proyecto.py); el bloque final tiene 3.746 viajes. El mismo ColumnTransformer que se ajusta en entrenamiento transforma la prueba.
 
 ## Antes de la próxima sesión
 
@@ -137,4 +140,4 @@ _(lo que imprimió tu script)_
 
 Ya tienes los datos listos para entrenar. Si entrenas dos modelos sobre el mismo conjunto y uno da un error mucho menor en entrenamiento que en prueba, ¿qué le está pasando?
 
-_(tu respuesta)_
+Se sobreajusta: aprende detalles o ruido del entrenamiento. Evalúo regularización y validación temporal antes de elegir.

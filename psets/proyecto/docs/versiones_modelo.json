@@ -1,0 +1,16 @@
+[
+  {
+    "nombre": "nyc-taxi-auditoria",
+    "version_modelo": "1",
+    "run_id": "f4f711aae3d24ab69921f2d4dbf8ff4d",
+    "cv_media": 2.2638446369450342,
+    "mae_prueba": 2.321656836078615
+  },
+  {
+    "nombre": "nyc-taxi-auditoria",
+    "version_modelo": "2",
+    "run_id": "f4f711aae3d24ab69921f2d4dbf8ff4d",
+    "cv_media": 2.2638446369450342,
+    "mae_prueba": 2.321656836078615
+  }
+]

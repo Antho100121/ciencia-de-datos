@@ -1,0 +1,7 @@
+{
+  "comando": "python -m pytest psets/proyecto -q",
+  "resultado": "23 passed",
+  "pip_check": "No broken requirements found",
+  "fecha_local": "2026-12-11",
+  "comprobadores_oficiales": "conservados sin modificaciones respecto a fork/master y curso/master para semana 15"
+}

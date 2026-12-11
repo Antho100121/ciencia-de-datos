@@ -1,0 +1,70 @@
+{
+  "tarifa_salud": {
+    "estado": "ok",
+    "modelo_cargado": true
+  },
+  "tarifa_prediccion": {
+    "tarifa_estimada": 6.52
+  },
+  "fraude_salud": {
+    "estado": "ok",
+    "modelo_cargado": true
+  },
+  "RIESGOSO": {
+    "probabilidad_fraude": 0.9996,
+    "revisar": true
+  },
+  "TRANQUILO": {
+    "probabilidad_fraude": 0.0159,
+    "revisar": false
+  },
+  "invalido_status": 422,
+  "proyecto_salud": {
+    "estado": "ok",
+    "modelo_cargado": true,
+    "version_modelo": "2",
+    "run_id": "f4f711aae3d24ab69921f2d4dbf8ff4d"
+  },
+  "docker_base_pruebas": "nyc-taxi-auditoria:1.0.0; dependencias idénticas reutilizadas; Dockerfile por defecto python:3.11-slim-bookworm",
+  "versionado_mlflow": {
+    "versiones_tarifa": [
+      {
+        "version": "3",
+        "run_id": "c114303a9b0548f7abafe0de0664a17f",
+        "neuronas": "8",
+        "mae": 1.1877131975670385
+      },
+      {
+        "version": "2",
+        "run_id": "6466227f08e547bea415fb229cded9d0",
+        "neuronas": "64",
+        "mae": 1.169505229635501
+      },
+      {
+        "version": "1",
+        "run_id": "04f95a6ea43c464998c93fb9c590776e",
+        "neuronas": "32",
+        "mae": 1.1993133395106321
+      }
+    ],
+    "inicio_alias_2": {
+      "estado": "ok",
+      "modelo_cargado": true,
+      "version_modelo": "2"
+    },
+    "alias_1_sin_reinicio": {
+      "estado": "ok",
+      "modelo_cargado": true,
+      "version_modelo": "2"
+    },
+    "alias_1_con_reinicio": {
+      "estado": "ok",
+      "modelo_cargado": true,
+      "version_modelo": "1"
+    },
+    "prediccion_version_1": {
+      "tarifa_estimada": 4.97,
+      "version_modelo": "1"
+    }
+  }
+}

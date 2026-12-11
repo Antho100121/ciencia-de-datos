@@ -1,5 +1,8 @@
 # Semana 13, Sesión 1: Despliegue en producción: versionado y registro de modelos
 
+> Entrega individual asistida. Las salidas se ejecutaron y se conservan; no se simulan intervenciones o conversaciones de clase.
+
+
 > Objetivo de la sesión: versionar y registrar el modelo desplegado de tu proyecto, explicando qué problema resuelve un registro de modelos frente a sobrescribir el mismo archivo cada vez que se reentrena.
 
 **Lectura previa de esta sesión:** ["What Is Model Governance?"](https://www.ibm.com/think/topics/model-governance), IBM.
@@ -16,17 +19,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué es la gobernanza de modelos, y qué componentes la forman?**
 
-_(tu respuesta)_
+Gobernanza es el conjunto de controles sobre todo el ciclo del modelo: documentación, inventario, versionado, validación, decisiones de promoción, seguimiento y retirada, con responsables. Fuente: la lectura de IBM enlazada arriba.
 
 **El artículo pide un inventario central de modelos. ¿Qué datos tendría que tener ese inventario sobre cada modelo, y para qué los necesita alguien que no lo entrenó?**
 
-_(tu respuesta)_
+Nombre, versión, run_id, datos y código, objetivo, alcance, métricas, propietario, estado, riesgos y criterio de reversión. Permite auditar sin haber entrenado el modelo.
 
 ## Pregunta de apertura
 
 La sesión pasada, tu servicio cargaba `modelo.joblib`. Si la semana que viene reentrenas y vuelves a exportar, el archivo se reemplaza. Si mañana un usuario reclama por una predicción de hoy, ¿cómo sabrías qué modelo la produjo? ¿Y cómo volverías al modelo anterior si el nuevo resulta peor?
 
-_(tu respuesta)_
+La predicción debe incluir versión y un identificador unido al registro. Un archivo reemplazado sin metadata no permite reconstruir una decisión pasada.
 
 ## Ejercicio 1: la tarifa, con registro
 
@@ -43,37 +46,37 @@ pytest -v
 
 **Respuesta 1 (antes de los TODO):** `registrar_modelo.py` dice `Version None`, `versiones.py` no imprime nada y `promover.py` termina con un error. ¿Qué dice el error, y qué te dice sobre lo que hay en el registro?
 
-_(tu respuesta)_
+No existe modelo/version/alias al que referirse. Entrenar en memoria no equivale a guardar el artefacto y registrarlo.
 
 **Respuesta 2 (TODO 1):** registra dos versiones, una con 64 neuronas y otra con 8. Antes de correr `versiones.py`, ¿cuántas versiones esperas ver, y qué pasó con la primera cuando registraste la segunda?
 
-_(tu respuesta)_
+Se conservan tres versiones: 1 con 32 neuronas (MAE 1,1993), 2 con 64 (1,1695) y 3 con 8 (1,1877). La versión extra de 32 corresponde a la primera prueba y no se borró ni renumeró. La red de 8 alcanzó el límite de 1.000 iteraciones con advertencia de convergencia, que debe considerarse al comparar.
 
 **Respuesta 3 (TODO 2 y 3):** pon `produccion` en la versión 2 y levanta el servicio (`uvicorn servicio:app --port 8000`). ¿Qué versión dice `/salud`? Ahora mueve el alias a la versión 1 sin reiniciar uvicorn: ¿qué versión responde el servicio? ¿Y después de reiniciarlo?
 
-_(tu respuesta)_
+Se comprobó por HTTP: inicio con alias en 2 → versión 2; mover a 1 sin reiniciar → sigue 2; reiniciar → versión 1. Después se restauró el alias a 2. La evidencia JSON conserva estas respuestas.
 
 **Respuesta 4 (TODO 4):** las pruebas usan un modelo de prueba y una versión inventada, `"7"`, sin servidor de MLflow. ¿Qué prueba falla antes del `TODO 4`, y qué comprueba que el `/salud` no comprobaba?
 
-_(tu respuesta)_
+La prueba de respuesta con versión falla si la ruta omite version_modelo. Salud solo indicaba el estado al arrancar; no atribuye cada respuesta individual.
 
 **Lo que respondió el servicio:**
 
-_(anota la tarifa del viaje de Midtown al aeropuerto con la versión 2 y con la versión 1, y qué dijo `version_modelo` en cada caso)_
+La comparación por versión y las respuestas del servicio del laboratorio se guardan en entrega/evidencia/servicios_laboratorio.json. No se infiere la versión mirando solo la tarifa.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+Actividad individual asistida; no se inventa voto de una clase presencial ni opciones no incluidas en el README.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+La evidencia debe corresponder a la decisión real y su costo, con datos independientes y pruebas que puedan fallar.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+No hubo discusión en pareja en esta ejecución. La reflexión corresponde a una revisión individual con evidencia de código.
 
 ## Ejercicio 2: el ciclo de vida del modelo de fraude
 
@@ -81,19 +84,19 @@ Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). El eq
 
 **Respuesta 1:** ¿qué versión quedó en producción, y por qué no la última que se registró?
 
-_(tu respuesta)_
+En fraude se mantiene la versión con mayor recall, no la última. La regla usa mejora estricta; una repetición equivalente no desplaza la versión aprobada.
 
 **Respuesta 2:** la regresión logística muy regularizada tiene la mayor precisión de las tres. ¿Por qué la regla la rechazó? ¿Qué tendría que cambiar en la regla si la empresa decide que las falsas alarmas cuestan más que los fraudes no detectados?
 
-_(tu respuesta)_
+Mayor precisión no implica detectar más fraudes. La regla prioriza recall; si cambian los costos hay que optimizar costo esperado o utilidad y volver a elegir el umbral, no promover solo por precisión.
 
 **Respuesta 3:** abre el modelo `fraude-pagos` en la interfaz de MLflow (puerto 5050, pestaña **Models**). Si dentro de un mes alguien pregunta por qué la versión 3 nunca llegó a producción, ¿dónde está la respuesta?
 
-_(tu respuesta)_
+En tags validacion y comparada_con, y en las métricas de la corrida run_id que generó esa versión; son evidencia de la decisión de promoción.
 
 **Si terminas antes:** vuelve a correr `python ciclo_fraude.py`. ¿Cuántas versiones hay ahora, y cuál está en producción? ¿Es lo que esperabas?
 
-_(tu respuesta)_
+Una segunda ejecución agrega tres versiones sin sustituir las previas. Si los recalls se repiten, el alias conserva la versión ya aprobada por la regla estricta. El script reproducible conserva ese comportamiento.
 
 ## Ejercicio 3: el registro de tu proyecto
 
@@ -119,11 +122,11 @@ Agrega la sección **Versionado y registro**: cómo se llama tu modelo en el reg
 
 **¿Con qué criterio decides que una versión nueva de tu modelo pasa a producción? ¿Quién lo decide en tu proyecto, y dónde queda registrada la decisión?**
 
-_(tu respuesta)_
+Comparo CV temporal y costo del error, reviso grupos y exijo pruebas. La aprobación académica queda en el registro y docs/despliegue.md; en un sistema real requiere dueño del modelo y operaciones.
 
 **Si tu servicio corre en un contenedor sin acceso al servidor de MLflow, ¿cómo sabe qué versión está sirviendo?**
 
-_(tu respuesta)_
+Exporta modelo.joblib y modelo_metadata.json con versión y run_id. El contenedor carga ambos; no necesita consultar MLflow al responder.
 
 ## Antes de la próxima sesión
 
@@ -131,4 +134,4 @@ _(tu respuesta)_
 
 Tu servicio responde en unos milisegundos, `/salud` dice que todo está bien, y cada tarifa dice qué versión la calculó. ¿Qué le pasa a un modelo que responde rápido pero cada vez peor? ¿Cómo te enterarías?
 
-_(tu respuesta)_
+Es deterioro del modelo sin incidente de infraestructura. Conciliaría predicción y verdad por identificador, por período y versión, además de vigilar deriva.

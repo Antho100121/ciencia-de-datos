@@ -26,7 +26,9 @@ viajes["diferencia"] = viajes["tarifa_cobrada"] - viajes["tarifa_estimada"]
 # error), "pagan_20_mas" (fraccion de viajes en que la tarifa cobrada
 # supera en mas de 20% a la estimada) y "diferencia" (promedio de
 # diferencia, en dolares). Redondea a 3 decimales.
-resumen = pd.DataFrame(columns=["viajes", "mae", "pagan_20_mas", "diferencia"])
+viajes["pagan_20_mas"] = viajes["tarifa_cobrada"] > 1.2 * viajes["tarifa_estimada"]
+resumen = viajes.groupby("semana", sort=False).agg(viajes=("error", "size"), mae=("error", "mean"), pagan_20_mas=("pagan_20_mas", "mean"), diferencia=("diferencia", "mean")).round(3)
+resumen.to_csv("resumen_semanal.csv")
 print(resumen.to_string())
 
 # El grafico tecnico: el MAE por semana, separado por tipo de tarifa, con
@@ -37,6 +39,10 @@ figura, eje = plt.subplots(figsize=(7, 4))
 # TODO 2: barras agrupadas con por_tipo.plot(kind="bar", ax=eje), una linea
 # horizontal en MAE_PRUEBA (eje.axhline, punteada, con label), la
 # leyenda, y titulo y ejes que digan que se mide y en que unidad.
+por_tipo.plot(kind="bar", ax=eje)
+eje.axhline(MAE_PRUEBA, linestyle="--", color="black", label="MAE de prueba")
+eje.set(title="El error aumenta en los viajes con taxímetro", xlabel="Semana", ylabel="MAE (USD)")
+eje.legend()
 figura.tight_layout()
 figura.savefig("grafico_tecnico.png", dpi=150)
 
@@ -46,6 +52,10 @@ figura, eje = plt.subplots(figsize=(7, 4))
 # de 20% sobre lo estimado (resumen["pagan_20_mas"] * 100), las dos
 # ultimas semanas de otro color, el valor encima de cada barra, y un
 # titulo que diga la conclusion, no la metrica.
+valores = resumen["pagan_20_mas"] * 100
+barras = eje.bar(valores.index, valores, color=["#64748b"]*max(0,len(valores)-2)+["#e07a32"]*min(2,len(valores)))
+eje.bar_label(barras, fmt="%.1f%%")
+eje.set(title="Casi la mitad paga más de 20% sobre lo estimado", xlabel="Semana", ylabel="Pasajeros (%)", ylim=(0,max(valores)*1.2))
 figura.tight_layout()
 figura.savefig("grafico_ejecutivo.png", dpi=150)
 print("Graficos guardados: grafico_tecnico.png y grafico_ejecutivo.png")

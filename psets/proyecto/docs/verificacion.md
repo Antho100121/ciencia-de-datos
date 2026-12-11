@@ -90,3 +90,9 @@ Las ejecuciones local, Docker y Kestra produjeron los mismos conteos y montos. R
 ## Reproducir y revisar
 
 Los comandos están en el [README del proyecto](../README.md). La evidencia verifica esta muestra y estas versiones; no afirma haber procesado todos los meses ni validado la alternativa anterior de Snowflake. El horario de Kestra permanece desactivado.
+
+## Ampliación para el Integrador II: muestra sistemática
+
+Se volvió a ejecutar el pipeline completo con `--sampling systematic --limit 20000`. Se conserva arriba la evidencia inicial de primeras filas como antecedente. Los nuevos informes son [local](evidencia_local_sistematico.json), [Docker](evidencia_docker_sistematico.json) y [Kestra](../../../entrega/evidencia/kestra_sistematico.json).
+
+La fuente conserva el mismo SHA-256. La muestra nueva abarca los 31 días: 18.728 filas válidas, 1.272 en cuarentena, 2 modelos dbt, 12 tests aprobados y coincidencia con Spark de 18.728 viajes y 50.721.381 centavos. Kestra usa por defecto muestreo sistemático y mantiene el horario desactivado. Las métricas del modelo de auditoría corresponden a esta muestra.

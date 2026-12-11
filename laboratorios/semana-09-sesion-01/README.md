@@ -1,5 +1,8 @@
 # Semana 9, Sesión 1: Ingeniería de características: principios aplicados
 
+> Entrega individual asistida con código y salidas ejecutadas. No se simulan intervenciones de clase. Los números corresponden a la evidencia enlazada; las lecturas se distinguen de las conclusiones propias.
+
+
 > Objetivo de la sesión: explicar por qué una misma variable cruda puede necesitar codificaciones distintas según el modelo que la consuma, y diseñar al menos dos features derivadas para el dataset de tu proyecto.
 
 **Lectura previa de esta sesión:** ["Feature Engineering that Makes Business Sense"](https://towardsdatascience.com/feature-engineering-that-makes-business-sense-419b9403236e/), Towards Data Science.
@@ -24,17 +27,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué diferencia a una feature que tiene sentido de negocio de una que solo mejora una métrica?**
 
-_(tu respuesta)_
+Una feature útil representa un mecanismo o una decisión del negocio, está disponible al predecir y generaliza; una mejora espuria puede ser fuga o una coincidencia del conjunto de prueba.
 
 **Elige uno de los ejemplos del artículo: ¿qué conocimiento del negocio traduce a una columna, y cómo?**
 
-_(tu respuesta)_
+Como aplicación al caso del curso, JFK-Manhattan se traduce a un indicador binario de tarifa fija. Es conocimiento de la regla del servicio; no atribuyo este ejemplo como cita literal de una lectura externa.
 
 ## Pregunta de apertura
 
 La exploración encontró dos patrones que no existen como columnas: la tarifa fija entre JFK y Manhattan, y viajes que cuestan más por kilómetro a ciertas horas. El modelo solo ve columnas. ¿Cómo le das esa información?
 
-_(tu respuesta)_
+Construyo es_tarifa_fija, hora cíclica y hora pico en día hábil. El modelo recibe columnas derivadas, no una explicación verbal.
 
 ## Ejercicio 1: features de fecha y hora
 
@@ -42,33 +45,33 @@ Notebook: [`starter/ejercicio1_features_tiempo.ipynb`](./starter/ejercicio1_feat
 
 **Respuesta 1 (TODO 4), antes de ver la solución:** si dejas la hora como un número del 0 al 23, ¿qué tan lejos queda la hora 23 de la hora 0 para un modelo que mide distancias entre números? ¿Y en el reloj?
 
-_(tu respuesta)_
+La distancia numérica es 23, pero en el reloj solo una hora. Seno y coseno dejan una distancia aproximada de 0,2611 para 23-0 y para 11-12.
 
 **Respuesta 2 (TODO 3):** sin el TODO 3, el Paso 4 muestra un solo grupo. Con la hora pico construida, ¿esperas que la tarifa por kilómetro sea más alta o más baja en hora pico? ¿Por qué, si la tarifa depende de la distancia y de la duración?
 
-_(tu respuesta)_
+Espero mayor tarifa por km en hora pico por el componente de tiempo y tráfico. Medianas observadas: 3,52 USD/km en pico y 3,22 fuera de pico.
 
 **Respuesta 3:** la duración del viaje no existe al pedir el taxi, pero la hora sí. ¿Qué parte de lo que la duración le diría al modelo puede traer `es_hora_pico`?
 
-_(tu respuesta)_
+Aporta una expectativa de congestión conocida de antemano, sin usar la duración efectivamente realizada.
 
 **Lo que confirmó la salida, TODO por TODO:**
 
-_(anota la tarifa por kilómetro en cada grupo y las dos distancias del Paso 5)_
+No pico: 3,22; pico: 3,52 USD/km. Distancias cíclicas 23-0 y 11-12: 0,26 y 0,26; las distancias numéricas son 23 y 1.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+Actividad individual asistida; no se inventa un voto de una clase presencial ni opciones que el README no reproduce.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+La decisión debe apoyarse en una prueba independiente y en el costo del error; una métrica aislada o una salida sin asserts no alcanza.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+No hubo discusión en pareja durante esta ejecución. La conclusión es una revisión individual a partir del código y la evidencia guardada.
 
 ## Ejercicio 2: zona, codificación y disponibilidad
 
@@ -76,15 +79,15 @@ Solo o en pareja. Notebook: [`starter/ejercicio2_features_zona.ipynb`](./starter
 
 **Respuesta 1:** ¿cuántos viajes tienen `es_tarifa_fija` en 1, y qué tarifa mínima y máxima tienen? ¿Qué te dice eso sobre lo que un modelo lineal puede aprender con esta columna?
 
-_(tu respuesta)_
+300 viajes, mínimo y máximo 70,00. El indicador permite separar un régimen fijo del régimen que aumenta con distancia; puede requerir interacción o un modelo no lineal.
 
 **Respuesta 2:** ¿cuántas columnas crea one-hot para la zona de origen, y cuántas la codificación ordinal? Si el modelo es una regresión lineal, ¿cuál de las dos usarías, y por qué la otra le da información falsa?
 
-_(tu respuesta)_
+One-hot crea ocho columnas; ordinal crea una. En una regresión uso one-hot porque el orden alfabético no representa cercanía ni una relación monotónica entre zonas.
 
 **Respuesta 3:** ¿qué columnas del dataset no existen al pedir el taxi? ¿Qué pasaría con el modelo si las usaras para entrenar?
 
-_(tu respuesta)_
+No existen todavía tarifa final, propina y duración real. Entrenar con ellas daría evaluación optimista y una interfaz imposible de alimentar en producción.
 
 ## Ejercicio 3: dos features para tu proyecto
 
@@ -104,7 +107,7 @@ Debajo de cada feature: de qué hallazgo o conocimiento del dominio sale, qué e
 
 **Ruta de tu notebook de features en tu fork:**
 
-_(tu respuesta)_
+[Features de mi proyecto](../../psets/proyecto/modelado/features_proyecto.ipynb). Define la auditoría al cierre del viaje y comparte las transformaciones con el servicio.
 
 ## Antes de la próxima sesión
 
@@ -112,4 +115,4 @@ _(tu respuesta)_
 
 Para escalar la distancia antes de entrenar, le restas la media y la divides por la desviación estándar. ¿Con qué viajes calculas esa media: con todos, o solo con los de entrenamiento? ¿Cambia algo?
 
-_(tu respuesta)_
+Solo con entrenamiento. El conjunto de prueba no debe influir ni en medianas ni en escalas, aunque una diferencia pequeña de error no revele el problema.

@@ -1,0 +1,17 @@
+Columnas después de preparar: 25
+Forma de entrenamiento: (2380, 25)
+Forma de prueba: (595, 25)
+
+Comparación de medianas:
+              aprendidas  entrenamiento  dataset_completo
+distancia_km        6.94           6.94              6.93
+pasajeros           1.00           1.00              1.00
+
+Columnas de zona_origen en 1: 0
+
+Comprobacion
+TODO 1: OK
+TODO 2: OK
+TODO 3: OK
+TODO 4: OK
+TODO 5: OK

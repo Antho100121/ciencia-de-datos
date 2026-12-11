@@ -1,0 +1,22 @@
+Viajes: 2975  desde 2026-09-01 00:14 hasta 2026-10-31 23:46
+
+Una division, gradient boosting: 1.2754
+
+Una division, bosque aleatorio: 1.3016
+
+aleatorio, gradient boosting promedio 1.2288  desviacion 0.0361  pliegues [1.28, 1.24, 1.16, 1.24, 1.23]
+
+aleatorio, bosque            promedio 1.2880  desviacion 0.0291  pliegues [1.3, 1.27, 1.25, 1.34, 1.28]
+
+temporal, gradient boosting  promedio 1.3099  desviacion 0.0693  pliegues [1.4, 1.21, 1.38, 1.27, 1.29]
+
+por zona, gradient boosting  promedio 2.2996  desviacion 2.0648  pliegues [1.27, 1.31, 1.29, 1.19, 6.43]
+
+MAE 1.2754   RMSE 1.9213   viajes subestimados en más de 20%: 4.37%
+MAE 1.2754   RMSE 1.9213018246369915   viajes subestimados en mas de 20%: 0.043697478991596636
+
+                  validacion  mae_promedio  desviacion                       pliegues
+aleatorio, gradient boosting        1.2288      0.0361 [1.28, 1.24, 1.16, 1.24, 1.23]
+           aleatorio, bosque        1.2880      0.0291  [1.3, 1.27, 1.25, 1.34, 1.28]
+ temporal, gradient boosting        1.3099      0.0693  [1.4, 1.21, 1.38, 1.27, 1.29]
+ por zona, gradient boosting        2.2996      2.0648 [1.27, 1.31, 1.29, 1.19, 6.43]

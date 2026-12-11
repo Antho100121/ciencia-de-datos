@@ -1,5 +1,8 @@
 # Semana 8, Sesión 2: Exploración y visualización de datos
 
+> Entrega individual asistida con código y salidas ejecutadas. No se simulan intervenciones de clase. Los números corresponden a la evidencia enlazada; las lecturas se distinguen de las conclusiones propias.
+
+
 > Objetivo de la sesión: explorar el dataset de tu proyecto con estadística descriptiva y visualizaciones para identificar patrones, outliers y supuestos que romperían un modelo antes de entrenarlo.
 
 **Lectura previa de esta sesión:** ["A Data Scientist's Essential Guide to Exploratory Data Analysis"](https://towardsdatascience.com/a-data-scientists-essential-guide-to-exploratory-data-analysis-25637eee0cf6/), Towards Data Science.
@@ -22,17 +25,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué preguntas responde la exploración de datos antes de entrenar cualquier modelo?**
 
-_(tu respuesta)_
+La EDA responde qué representa una fila, cómo se distribuye el objetivo, qué falta, qué valores son imposibles y qué relaciones o grupos condicionan el modelado. Permite formular y comprobar hipótesis antes de optimizar un algoritmo.
 
 **El artículo distingue la exploración de una sola variable de la exploración de la relación entre dos. ¿Qué herramienta propone para cada una?**
 
-_(tu respuesta)_
+Una variable: resumen, histograma y boxplot. Dos variables: dispersión para numéricas, resúmenes por categoría y correlación con sus limitaciones. Una correlación no demuestra causalidad.
 
 ## Pregunta de apertura
 
 Entrenas un modelo que predice la tarifa de un viaje en taxi. Sin que lo sepas, 15 de los 3000 viajes tienen una tarifa de 999.99 por un error de captura. ¿Qué le pasa al modelo? ¿Lo notarías mirando solo su resultado final?
 
-_(tu respuesta)_
+Los 999,99 deforman el promedio, la escala del gráfico y el ajuste, especialmente con pérdida cuadrática. Un único error final puede ocultarlos; hay que revisar distribución y residuos.
 
 ## Ejercicio 1: resumen, distribución y atípicos
 
@@ -40,33 +43,33 @@ Notebook: [`starter/ejercicio1_explorar.ipynb`](./starter/ejercicio1_explorar.ip
 
 **Respuesta 1 (TODO 1), antes de ver la solución:** en `describe()`, ¿qué dos valores de la tabla te harían sospechar de un error sin necesidad de graficar nada?
 
-_(tu respuesta)_
+El máximo 999,99 y la desviación 70,99 frente a mediana 22,60 hacen sospechar; la duración mínima -74 también viola el dominio.
 
 **Respuesta 2 (TODO 2):** mira el histograma después del TODO 2. ¿Por qué casi todo el histograma queda comprimido a la izquierda?
 
-_(tu respuesta)_
+Quince registros en 999,99 extienden el eje horizontal hasta casi 1.000 mientras la mayoría está alrededor de 14 a 33 USD.
 
 **Respuesta 3 (TODO 3 y 4):** la regla del IQR marca más de 300 viajes con tarifa atípica. ¿Esperas que todos sean errores? ¿Cómo lo averiguarías?
 
-_(tu respuesta)_
+No: una tarifa fija de 70 puede ser válida. Verifico dominio y reglas del servicio, no borro por IQR automáticamente.
 
 **Lo que confirmó la salida, TODO por TODO:**
 
-_(anota el límite superior, cuántos atípicos marcó y cómo se reparten)_
+Q1=13,99; Q3=32,5525; IQR=18,5625; límite=60,39625. Hay 15 errores de 999,99 y 302 tarifas exactas de 70 entre los atípicos; las demás tarifas altas requieren interpretación, no eliminación automática. Hay 10 duraciones negativas.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+Actividad individual asistida; no se inventa un voto de una clase presencial ni opciones que el README no reproduce.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+La decisión debe apoyarse en una prueba independiente y en el costo del error; una métrica aislada o una salida sin asserts no alcanza.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+No hubo discusión en pareja durante esta ejecución. La conclusión es una revisión individual a partir del código y la evidencia guardada.
 
 ## Ejercicio 2: relaciones entre variables
 
@@ -74,15 +77,15 @@ Solo o en pareja. Notebook: [`starter/ejercicio2_relaciones.ipynb`](./starter/ej
 
 **Hallazgo 1: qué muestra el gráfico de distancia contra tarifa, además de la tendencia general.**
 
-_(tu hallazgo, con el número que lo confirma)_
+La correlación distancia-tarifa es 0,9602 y hay un tramo horizontal de tarifa fija. La feature de JFK-Manhattan identifica 300 viajes válidos con esa regla; no son errores de captura.
 
 **Hallazgo 2: qué pasa con la propina según el método de pago, y si crees que describe a los pasajeros o al sistema que registra los datos.**
 
-_(tu hallazgo, con el número que lo confirma)_
+Efectivo: 888 viajes y propina registrada 0 en todos. Tarjeta: 2.027 viajes y media 4,7288 USD. Esto describe el mecanismo de registro; no permite concluir que quienes pagan en efectivo nunca dejan propina.
 
 **Hallazgo 3: la duración tiene una correlación con la tarifa tan alta como la distancia. Si el modelo tiene que estimar la tarifa en el momento en que alguien pide el taxi, ¿puede usar la duración?**
 
-_(tu respuesta)_
+No. La duración real termina de conocerse al finalizar el viaje: usarla para cotizar antes sería fuga, aunque su correlación sea 0,9559.
 
 ## Ejercicio 3: explora el dataset de tu proyecto
 
@@ -102,7 +105,7 @@ En el paso 5 del notebook, para cada hallazgo: una celda de código con el núme
 
 **Ruta de tu notebook de exploración en tu fork:**
 
-_(tu respuesta)_
+[Exploración de mi proyecto](../../psets/proyecto/modelado/explorar_proyecto.ipynb). Usa el Parquet limpio del pipeline y tres hallazgos con evidencia.
 
 ## Antes de la próxima sesión
 
@@ -110,4 +113,4 @@ _(tu respuesta)_
 
 La tarifa fija de JFK y la hora del día no existen como columnas del dataset de taxis. ¿Cómo le darías esa información a un modelo?
 
-_(tu respuesta)_
+Creo es_tarifa_fija desde origen/destino JFK-Manhattan y hora, seno/coseno de hora y fin de semana desde la fecha. Solo uso información disponible en el momento definido.

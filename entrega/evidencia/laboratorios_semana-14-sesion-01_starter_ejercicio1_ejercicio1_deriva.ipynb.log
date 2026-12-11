@@ -1,0 +1,28 @@
+MAE en prueba: 1.1695
+
+La prueba completa contra entrenamiento: {'psi_distancia': 0.0174, 'psi_zona': 0.0089, 'mae': 1.1695}
+
+Semanas normales: 200
+      psi_distancia  psi_zona     mae
+mean         0.0497    0.0354  1.1639
+95%          0.0923    0.0795  1.2672
+max          0.1214    0.1091  1.3164
+
+Feriado, peso 4:      {'psi_distancia': 0.1887, 'psi_zona': 0.1964, 'mae': 0.9694}
+Aumento de 20%:       {'psi_distancia': 0.0767, 'psi_zona': 0.0615, 'mae': 4.1638}
+
+                  deriva  psi_distancia  psi_zona     mae
+0  datos (aeropuerto x1)         0.0510    0.0326  1.1919
+1  datos (aeropuerto x2)         0.0591    0.0553  1.1548
+2  datos (aeropuerto x4)         0.2211    0.1965  1.0441
+3  datos (aeropuerto x8)         0.5422    0.4193  0.9440
+4       conceptual (+0%)         0.0456    0.0426  1.1919
+5       conceptual (+5%)         0.0456    0.0426  1.5333
+6      conceptual (+10%)         0.0456    0.0426  2.2545
+7      conceptual (+20%)         0.0456    0.0426  4.0505
+   umbral  falsas_alarmas  deteccion_feriado_x4
+0    0.05           0.495                 1.000
+1    0.10           0.040                 1.000
+2    0.15           0.000                 0.975
+3    0.20           0.000                 0.715
+4    0.25           0.000                 0.320

@@ -1,5 +1,8 @@
 # Semana 14, Sesión 2: Comunicación técnica y ejecutiva de los resultados
 
+> Entrega individual asistida. Las salidas se ejecutaron y se conservan; no se simulan intervenciones o conversaciones de clase.
+
+
 > Objetivo de la sesión: adaptar la presentación de los resultados y limitaciones de tu proyecto a una audiencia técnica y a una audiencia ejecutiva.
 
 **Lectura previa de esta sesión:** ["How to Effectively Communicate Results to Stakeholders As a Data Scientist"](https://medium.com/@sahin.samia/how-to-effectively-communicate-results-to-stakeholders-as-a-data-scientist-711e88dd464f), Sahin Samia.
@@ -16,19 +19,19 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué hay que saber de la audiencia antes de preparar la presentación? ¿Qué recomienda hacer con la jerga técnica?**
 
-_(tu respuesta)_
+Qué decisión toma la audiencia, qué unidad le importa, qué contexto conoce y qué acción puede autorizar. La jerga se explica o se reemplaza por consecuencias del negocio.
 
 **¿Qué lugar le da el artículo a las limitaciones y a la incertidumbre de los resultados?**
 
-_(tu respuesta)_
+Las limitaciones forman parte de la conclusión, no una nota ocultada: delimitan lo que puede decidirse y qué evidencia adicional falta.
 
 ## Pregunta de apertura
 
 ¿Qué cambia entre explicarle tu proyecto a otro científico de datos y a quien paga la factura? Escribe la primera oración que le dirías a cada uno.
 
-_(la primera oración para un científico de datos)_
+El candidato da MAE 2,32 USD en fechas reservadas y requiere monitoreo de grupos y de concepto.
 
-_(la primera oración para quien paga)_
+Propongo probar una herramienta que priorice cobros para revisión humana; aún no demuestra resultados fuera de un mes.
 
 ## Ejercicio 1: noviembre, para dos audiencias
 
@@ -40,39 +43,39 @@ python graficos_tarifa.py
 
 **Respuesta 1 (TODO 1):** el MAE pasó de 1.18 a 4.29. Antes de calcularlo: ¿qué número de la tabla le dirías a la gerente de operaciones, que nunca oyó hablar del MAE?
 
-_(tu respuesta)_
+Casi 47 de cada 100 pasajeros pagaron más de 20% sobre la estimación en la semana del cambio, frente a pocos casos antes.
 
 **Respuesta 2 (TODO 2 y 3):** los dos gráficos usan los mismos viajes. Haz una lista de todo lo que cambia entre uno y otro: la métrica, el título, la cantidad de series, los colores.
 
-_(tu respuesta)_
+Técnico: MAE por dos tipos de tarifa, línea de referencia, título diagnóstico. Ejecutivo: porcentaje afectado, una serie, últimas semanas destacadas y título que expresa el problema.
 
 **Respuesta 3:** escribe las dos diapositivas. Cada una tiene un título que es una oración completa, el gráfico y como máximo cuatro líneas.
 
 **Diapositiva técnica** (para el equipo de datos):
 
-_(título)_
+El error crece en los viajes con taxímetro después del cambio de precio
 
-_(hasta cuatro líneas: qué se midió, cómo, qué se concluye, qué limitación tiene)_
+Se midió MAE semanal contra tarifa cobrada, separado por tipo. La tarifa fija se conserva estable; el taxímetro empeora. Son datos de noviembre simulado, no un experimento causal.
 
 **Diapositiva ejecutiva** (para la gerente de operaciones):
 
-_(título)_
+Casi la mitad de pasajeros paga más de lo anunciado tras el aumento
 
-_(hasta cuatro líneas: qué pasó, qué cuesta, qué recomiendan, qué necesitan de ella)_
+El problema afecta confianza y reclamos. Recomiendo actualizar la versión, suspender afirmaciones de precisión y aprobar revisión humana; necesito acuerdo de operaciones y nuevas etiquetas.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+Actividad individual asistida; no se inventa voto de una clase presencial ni opciones no incluidas en el README.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+La evidencia debe corresponder a la decisión real y su costo, con datos independientes y pruebas que puedan fallar.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+No hubo discusión en pareja en esta ejecución. La reflexión corresponde a una revisión individual con evidencia de código.
 
 ## Ejercicio 2: el fraude, en dólares
 
@@ -80,15 +83,15 @@ Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). El re
 
 **Respuesta 1:** ¿qué oración te dio el paso 4? ¿Qué le falta para que la gerente pueda decidir algo?
 
-_(tu respuesta)_
+La semana del 16, fraude no detectado y revisiones costaron 2.359 USD, 2,7 veces una semana normal de 867. Falta acordar una acción, responsable y costo de corregir.
 
 **Respuesta 2:** escribe el mensaje ejecutivo completo, en cinco oraciones como máximo: qué pasó, cuánto cuesta, qué recomiendan, qué necesitan y qué riesgo queda.
 
-_(tu mensaje)_
+El costo semanal pasó a 2.359 USD bajo supuestos de 40 por fraude omitido y 3 por falsa alarma. Cuatro semanas así agregarían 5.968 USD frente a cuatro normales. Recomiendo revisar y ajustar, con decisión de operaciones. Solicito confirmar costos y capacidad de revisión. Sigue pendiente la maduración de la última semana.
 
 **Respuesta 3:** el costo de 40 dólares por fraude no detectado es una suposición de la Semana 11. ¿Dónde lo dirías, en el mensaje ejecutivo o en el técnico? ¿Qué pasa con tu recomendación si el costo real fuera la mitad?
 
-_(tu respuesta)_
+Lo diría en ambas: es un supuesto que afecta la decisión. Si el costo del fraude fuera 20, recalcularía la tabla y el umbral; no dividiría todo el costo por dos porque las falsas alarmas siguen costando 3.
 
 ## Ejercicio 3: los resultados de tu proyecto, dos veces
 
@@ -106,11 +109,11 @@ Puedes armar las dos diapositivas en lo que prefieras (Google Slides, PowerPoint
 
 **¿Qué número de tu proyecto usaste en la versión ejecutiva que no aparece en la técnica? ¿De dónde salió?**
 
-_(tu respuesta)_
+La lámina ejecutiva traduce el resultado a 2,32 USD de desvío medio por viaje frente a 9,43 de la referencia, una reducción descriptiva del 75%; sale del bloque temporal final. No se afirma ahorro real.
 
 **¿Qué limitación dejaste en las dos versiones, y cómo la dijiste en cada una?**
 
-_(tu respuesta)_
+Ambas dicen que un mes no demuestra generalización estacional. Técnica: tamaño de muestra y esquema temporal. Ejecutiva: el resultado puede no sostenerse en otros meses y requiere piloto.
 
 ## Antes de la próxima sesión
 
@@ -118,4 +121,4 @@ _(tu respuesta)_
 
 Hoy escribiste "qué no hace el modelo" en una diapositiva. Ahora imagina que sí lo hace mal: ¿bajo qué condición apagarías el modelo de tu proyecto, y quién tendría que enterarse?
 
-_(tu respuesta)_
+Suspendo si deja de aportar frente a la referencia bajo costo acordado durante dos períodos maduros, o hay un riesgo grave. Operaciones decide y se informa a auditoría y usuarios internos. Véase criterio_retirada.md.

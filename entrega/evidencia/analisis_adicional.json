@@ -1,0 +1,121 @@
+{
+  "eda": {
+    "atipicos": 334
+  },
+  "llm_20": {
+    "peor_posicion": 13,
+    "error_absoluto": 4.660000000000001,
+    "prediccion": 6.8,
+    "real": 11.46,
+    "viaje": {
+      "distancia_km": 1.01,
+      "pasajeros": 1.0,
+      "hora_sin": -1.0,
+      "hora_cos": -0.0,
+      "es_fin_de_semana": 0,
+      "es_hora_pico": 1,
+      "es_tarifa_fija": 0,
+      "zona_origen": "JFK Airport",
+      "zona_destino": "JFK Airport",
+      "metodo_pago": "efectivo",
+      "hora": 18
+    }
+  },
+  "lote_tarifa": {
+    "filas": 60,
+    "version": "ccd1db082076",
+    "minimo": 4.67,
+    "maximo": 70.26,
+    "sin_pasajeros": [
+      {
+        "id_viaje": 90023,
+        "tarifa_estimada": 33.94
+      },
+      {
+        "id_viaje": 90024,
+        "tarifa_estimada": 29.88
+      },
+      {
+        "id_viaje": 90025,
+        "tarifa_estimada": 25.8
+      },
+      {
+        "id_viaje": 90048,
+        "tarifa_estimada": 17.58
+      }
+    ]
+  },
+  "cola_fraude": {
+    "umbral_010": 26,
+    "umbral_050": 13
+  },
+  "api_fraude": {
+    "riesgoso": {
+      "probabilidad_fraude": 0.9996,
+      "revisar": true
+    },
+    "tranquilo": {
+      "probabilidad_fraude": 0.0159,
+      "revisar": false
+    },
+    "monto_invalido": 422
+  },
+  "fraude_costo_20": {
+    "costos": {
+      "0.05": 15760,
+      "0.1": 9320,
+      "0.15": 7820,
+      "0.2": 7300,
+      "0.3": 6780,
+      "0.5": 6640
+    },
+    "umbral_minimo": 0.5,
+    "fuente": "Matriz y conteos fuera de pliegue del notebook de semana 11; solo se cambia costo de revisión."
+  },
+  "fraude_al_21_dic": [
+    {
+      "semana": "2026-11-02",
+      "fraudes": 73,
+      "recall": 0.767,
+      "costo": 827,
+      "madura": true,
+      "ajustar": false,
+      "retirar": false,
+      "decision": "mantener"
+    },
+    {
+      "semana": "2026-11-09",
+      "fraudes": 72,
+      "recall": 0.736,
+      "costo": 907,
+      "madura": true,
+      "ajustar": false,
+      "retirar": false,
+      "decision": "mantener"
+    },
+    {
+      "semana": "2026-11-16",
+      "fraudes": 76,
+      "recall": 0.276,
+      "costo": 2359,
+      "madura": true,
+      "ajustar": true,
+      "retirar": false,
+      "decision": "ajustar"
+    },
+    {
+      "semana": "2026-11-23",
+      "fraudes": 82,
+      "recall": 0.402,
+      "costo": 2056,
+      "madura": true,
+      "ajustar": true,
+      "retirar": true,
+      "decision": "retirar"
+    }
+  ],
+  "hotel_provisional": {
+    "fecha_validacion_min": "2015-07-01",
+    "fecha_validacion_max": "2017-04-30"
+  }
+}

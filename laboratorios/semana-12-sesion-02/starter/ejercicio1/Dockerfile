@@ -4,7 +4,8 @@
 #
 #     docker build -t servicio-tarifa .
 #     docker run -p 8000:8000 servicio-tarifa
-FROM python:3.11-slim
+ARG BASE_IMAGE=python:3.11-slim-bookworm
+FROM ${BASE_IMAGE}
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
@@ -13,4 +14,4 @@ EXPOSE 8000
 
 # TODO 5: el comando que levanta el servicio con uvicorn en el puerto 8000,
 # escuchando en todas las interfaces del contenedor (host 0.0.0.0).
-CMD ["uvicorn", "servicio:app", "--host", "--port", "8000"]
+CMD ["uvicorn", "servicio:app", "--host", "0.0.0.0", "--port", "8000"]

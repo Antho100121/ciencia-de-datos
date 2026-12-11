@@ -1,0 +1,4 @@
+           opcion  mae_prueba   mae_10  segundos  parametros
+gradient boosting    2.321657 1.639974  2.452488         NaN
+     red neuronal    2.443875 2.026429  3.979182      8385.0
+asistente de chat         NaN 2.120000       NaN         NaN

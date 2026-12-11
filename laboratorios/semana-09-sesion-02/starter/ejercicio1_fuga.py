@@ -16,7 +16,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-viajes = pd.read_csv("C:/Users/ALIENWARE/data-science-end-to-end/laboratorios/semana-09-sesion-02/starter/viajes_features.csv")
+viajes = pd.read_csv("viajes_features.csv")
 X = viajes[["distancia_km", "pasajeros"]]
 y = viajes["tarifa"]
 
@@ -42,7 +42,7 @@ X_ent, X_prueba, y_ent, y_prueba = train_test_split(X, y, test_size=0.2, random_
 # la regresion lineal.
 pipeline = Pipeline([
     ("imputar", SimpleImputer(strategy="median")),
-    ("escalador", StandardScaler()),
+    ("escalar", StandardScaler()),
     ("modelo", LinearRegression()),
 ])
 

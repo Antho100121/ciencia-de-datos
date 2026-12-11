@@ -15,7 +15,7 @@ import pandas as pd
 from preparacion_taxis import CATEGORICAS, NUMERICAS, YA_LISTAS
 
 RUTA_MODELO = "modelo_tarifa.joblib"
-RUTA_LOTE = "laboratorios/semana-12-sesion-01/starter/ejercicio1/viajes_features.csv"
+RUTA_LOTE = "viajes_programados.csv"
 RUTA_SALIDA = "tarifas_estimadas.csv"
 
 
@@ -52,7 +52,7 @@ def predecir_lote(modelo, viajes, version_modelo):
 if __name__ == "__main__":
     modelo = cargar_modelo(RUTA_MODELO)
     version = huella(RUTA_MODELO)
-    viajes = pd.read_csv("laboratorios/semana-12-sesion-01/starter/ejercicio1/viajes_features.csv")
+    viajes = pd.read_csv("viajes_programados.csv")
 
     predicciones = predecir_lote(modelo, viajes, version)
     predicciones.to_csv(RUTA_SALIDA, index=False)

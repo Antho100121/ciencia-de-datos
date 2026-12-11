@@ -1,0 +1,8 @@
+Registered model 'cancelaciones-hotel' already exists. Creating a new version of this model...
+Created version '3' of model 'cancelaciones-hotel'.
+Ejecucion 2026-12-11 15:56:42:
+tags.mlflow.runName  metrics.costo_validacion params.umbral                           run_id
+             bosque                  421900.0           0.5 bea1602ae46f4d1a9837e1495f8f4b32
+         linea-base                  444600.0          0.55 6143c5b68fc2445ab3b9336fe17a63c0
+Version 3 de cancelaciones-hotel: bosque, umbral 0.5
+Alias de cancelaciones-hotel: {'produccion': '3'}

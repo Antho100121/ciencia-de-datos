@@ -1,5 +1,8 @@
 # Semana 11, Sesión 1: Gestión y trazabilidad de experimentos: eligiendo el modelo ganador con evidencia
 
+> Entrega individual asistida con código y salidas ejecutadas. No se simulan intervenciones de clase. Los números corresponden a la evidencia enlazada; las lecturas se distinguen de las conclusiones propias.
+
+
 > Objetivo de la sesión: registrar de forma trazable los parámetros, métricas y artefactos de las corridas de entrenamiento de las dos sesiones anteriores, y elegir el modelo final de tu proyecto con esa evidencia.
 
 **Lectura previa de esta sesión:** ["Version Controlling in Practice: Data, ML Model, and Code"](https://towardsdatascience.com/version-controlling-in-practice-data-ml-model-and-code-e13c518067dc/), Towards Data Science.
@@ -30,17 +33,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué tres cosas hay que versionar en un proyecto de machine learning, y con qué herramienta versiona el autor cada una?**
 
-_(tu respuesta)_
+Se necesitan versiones de código, datos y modelos. Git conserva código; hashes y herramientas de datos como DVC registran snapshots; un registro de experimentos/modelos como MLflow relaciona artefactos, parámetros y métricas. No confundo una herramienta concreta con una garantía automática de reproducibilidad.
 
 **¿Por qué no alcanza con Git para versionar los datos?**
 
-_(tu respuesta)_
+Git no resulta adecuado para grandes binarios mutables; versionar un enlace sin huella tampoco identifica el contenido. Registro origen y hash y regenero datos locales.
 
 ## Pregunta de apertura
 
 Dos compañeros reportan errores distintos para "el mismo" gradient boosting sobre los mismos datos de taxis. ¿Qué tendrías que saber de cada corrida para descubrir por qué no coinciden?
 
-_(tu respuesta)_
+Compararía hashes, semilla o corte, features, hiperparámetros, versiones y corrida concreta.
 
 ## Ejercicio 1: registrar cada corrida con MLflow
 
@@ -48,33 +51,33 @@ Notebook: [`starter/ejercicio1_registrar_corridas.ipynb`](./starter/ejercicio1_r
 
 **Respuesta 1 (antes de los TODO):** sin resolver, el notebook entrena los tres modelos e imprime sus errores. ¿Cuál de los dos gradient boosting tiene razón? ¿Qué parte de la salida te permite saberlo, y qué parte no?
 
-_(tu respuesta)_
+Los dos errores describen sus propias divisiones; no hay un único número independiente de la muestra. El nombre del algoritmo no identifica la semilla ni la partición.
 
 **Respuesta 2 (TODO 2 y 3):** de todo lo que se puede registrar de una corrida, ¿qué crees que explica la diferencia entre los dos gradient boosting? ¿Qué parámetro esperas ver distinto en la tabla del paso 5?
 
-_(tu respuesta)_
+La semilla de la división cambia qué filas quedan reservadas; debe quedar como semilla_division junto con huella_datos y cantidad de entrenamiento.
 
 **Respuesta 3 (TODO 4):** el registro ya tiene los parámetros y las métricas. ¿Para qué guardar además el modelo entrenado?
 
-_(tu respuesta)_
+Permite cargar exactamente la función entrenada sin depender de reentrenar, probar su métrica y desplegarla o volver a ella.
 
 **Lo que mostró la tabla del paso 5:**
 
-_(anota el error en prueba, la semilla de la división y la huella de los datos de cada corrida)_
+El notebook registra semillas, huella y métricas por corrida; sus salidas y la tabla exportada se conservan. La preparación aprende solo con entrenamiento.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+Actividad individual asistida; no se inventa un voto de una clase presencial ni opciones que el README no reproduce.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+La decisión debe apoyarse en una prueba independiente y en el costo del error; una métrica aislada o una salida sin asserts no alcanza.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+No hubo discusión en pareja durante esta ejecución. La conclusión es una revisión individual a partir del código y la evidencia guardada.
 
 ## Ejercicio 2: comparar con evidencia y elegir
 
@@ -82,19 +85,19 @@ Solo o en pareja. Notebook: [`starter/ejercicio2_comparar_y_elegir.ipynb`](./sta
 
 **Respuesta 1:** ¿qué modelo quedó primero en el registro, y por cuánto le gana al segundo?
 
-_(tu respuesta)_
+La red del ejercicio quedó primera con MAE 1,1695 frente a 1,2754 del boosting; diferencia 0,1059 USD en esa división.
 
 **Respuesta 2:** el paso 5 carga el modelo ganador desde el registro y vuelve a calcular su error. ¿Qué te garantiza que coincida con el número registrado? ¿Qué no te garantiza sobre ese modelo?
 
-_(tu respuesta)_
+Garantiza consistencia del artefacto recuperado con los datos de evaluación y el número guardado. No garantiza validez de la división, ausencia de fuga ni generalización futura.
 
 **Respuesta 3:** si mañana alguien cambia una fila de `viajes_features.csv` y vuelve a entrenar, ¿cómo lo notarías mirando solo el registro?
 
-_(tu respuesta)_
+Cambiaría huella_datos. Una diferencia de código requiere además commit/versionado de transformaciones.
 
 **Si terminas antes:** abre la interfaz de MLflow (pestaña **Ports**, puerto 5050), entra al experimento `tarifa-taxis-comparacion`, selecciona las cinco corridas y compáralas lado a lado con **Compare**. Además del error, ¿qué te dice el registro de la red neuronal que no te diría una tabla escrita a mano?
 
-_(tu respuesta)_
+El registro agrega hiperparámetros, tiempos, semilla, huella y el artefacto recuperable; una tabla manual no preserva por sí sola esos elementos.
 
 ## Ejercicio 3: el registro de tu proyecto
 
@@ -119,11 +122,11 @@ La tabla de corridas de tu experimento, exportada con `mlflow.search_runs(...).t
 
 **¿Qué modelo elegiste como final? Escribe su `run_id` y los números del registro que sostienen la decisión.**
 
-_(tu respuesta)_
+En mi proyecto: gradient boosting, corrida `f4f711aae3d24ab69921f2d4dbf8ff4d`, MAE futuro 2.3217 USD, CV temporal 2.2638 ± 0.0706. [Decisión completa](../../psets/proyecto/docs/decision_modelo.md).
 
 **Si otra persona clona tu repositorio, ¿qué necesita para obtener exactamente el mismo número? ¿Qué de eso quedó registrado en MLflow y qué no?**
 
-_(tu respuesta)_
+Datos con la misma huella, código, versiones, división y semilla. MLflow guarda parámetros, corte, huella y artefactos; Git guarda fuentes; no asumo que el registro almacene todo el entorno operativo.
 
 ## Antes de la próxima sesión
 
@@ -131,4 +134,4 @@ _(tu respuesta)_
 
 Hoy elegiste el modelo con menor error sobre los 595 viajes de prueba. ¿Cuánto cambiaría ese error si la división hubiera sido otra? ¿Lo viste en algún lado del registro?
 
-_(tu respuesta)_
+En las divisiones del ejercicio cambia el error y queda registrado. Por eso evalúo variación entre pliegues, no solo una comparación de centésimas.

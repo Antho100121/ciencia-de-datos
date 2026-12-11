@@ -1,0 +1,10 @@
+Version 3, umbral 0.5: 1089 llegadas, 236 para sobrevender
+ id_reserva arrival_date  probabilidad  sobrevender version_modelo
+      13273   2017-08-07         0.702         True              3
+      13274   2017-08-07         0.691         True              3
+      13275   2017-08-07         0.521         True              3
+      13276   2017-08-07         0.329        False              3
+      13277   2017-08-07         0.745         True              3
+      13278   2017-08-07         0.304        False              3
+      13279   2017-08-07         0.304        False              3
+      13280   2017-08-07         0.596         True              3

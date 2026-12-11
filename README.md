@@ -1,3 +1,5 @@
+> **Entrega resuelta:** [segunda mitad, integradores y evidencia](entrega/README.md).
+
 # Ciencia de datos — Antho100121
 
 Repositorio sincronizado con [Yarit012/data-science-end-to-end](https://github.com/Yarit012/data-science-end-to-end), commit `77c40ae`, el 11 de diciembre de 2026.
@@ -8,7 +10,7 @@ Repositorio sincronizado con [Yarit012/data-science-end-to-end](https://github.c
 - [PSets y proyecto](psets/README.md).
 - Fork: [Antho100121/data-science-end-to-end](https://github.com/Antho100121/data-science-end-to-end).
 
-Se conservan los historiales de ambos repositorios y la licencia MIT del material. Se resolvieron los conflictos de texto que ya estaban presentes en la referencia, conservando el bloque `Updated upstream`, que incluye las instrucciones y dependencias más completas. Las soluciones de la referencia conservan su autoría; incorporarlas no implica haber ejecutado o completado todos los laboratorios.
+Se conservan los historiales de ambos repositorios y la licencia MIT del material. Se resolvieron los conflictos de texto que ya estaban presentes en la referencia, conservando el bloque `Updated upstream`, que incluye las instrucciones y dependencias más completas. Las soluciones de la referencia conservan su autoría. La segunda mitad fue corregida, completada y ejecutada; el índice de entrega distingue el código resuelto y las evidencias.
 
 La entrega del integrador está en `psets/proyecto/`, con DuckDB y sin credenciales de Snowflake. El avance anterior de `labs/` se conserva y tiene dependencias propias. Para las instrucciones generales del curso, consulta el contenido siguiente.
 

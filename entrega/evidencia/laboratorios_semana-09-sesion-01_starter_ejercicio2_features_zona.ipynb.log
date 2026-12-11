@@ -1,0 +1,13 @@
+                size   min    max
+es_tarifa_fija                   
+0               2675   1.6  77.81
+1                300  70.0  70.00
+
+['origen_Brooklyn', 'origen_Harlem', 'origen_JFK Airport', 'origen_Lower Manhattan', 'origen_Midtown', 'origen_Queens', 'origen_Upper East Side', 'origen_Upper West Side']
+
+{'id_viaje': True, 'fecha_hora_inicio': True, 'zona_origen': True, 'zona_destino': True, 'distancia_km': True, 'duracion_min': False, 'pasajeros': True, 'metodo_pago': True, 'tarifa': False, 'propina': False}
+
+TODO 1: OK
+TODO 2: OK
+TODO 3: OK
+TODO 4: OK

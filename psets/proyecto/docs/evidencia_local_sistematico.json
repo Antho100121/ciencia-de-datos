@@ -1,0 +1,36 @@
+{
+  "status": "SUCCESS",
+  "period": "2025-01",
+  "limit": 20000,
+  "steps": {
+    "ingestion": {
+      "period": "2025-01",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet",
+      "source_sha256": "9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a",
+      "source_rows": 3475226,
+      "selected_rows": 20000,
+      "limit": 20000,
+      "sample": true,
+      "sampling": "systematic"
+    },
+    "quality": {
+      "raw_rows": 20000,
+      "clean_rows": 18728,
+      "rejected_rows": 1272,
+      "reasons": {
+        "monto_invalido": 730,
+        "distancia_fuera_de_rango": 525,
+        "duracion_fuera_de_rango": 17
+      },
+      "missing_passenger_count_retained": 2412
+    },
+    "warehouse_rows": 18728,
+    "dbt": "debug, run y test: OK",
+    "spark": {
+      "days": 31,
+      "trips": 18728,
+      "total_cents": 50721381,
+      "match": true
+    }
+  }
+}

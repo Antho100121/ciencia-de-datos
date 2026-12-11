@@ -1,0 +1,38 @@
+[
+  {
+    "label": "psets_proyecto_modelado_explorar_proyecto.ipynb",
+    "exit_code": 0,
+    "seconds": 4.12,
+    "checks_ok": true
+  },
+  {
+    "label": "psets_proyecto_modelado_features_proyecto.ipynb",
+    "exit_code": 0,
+    "seconds": 3.34,
+    "checks_ok": true
+  },
+  {
+    "label": "psets_proyecto_modelado_modelos_proyecto.ipynb",
+    "exit_code": 0,
+    "seconds": 6.86,
+    "checks_ok": true
+  },
+  {
+    "label": "psets_proyecto_modelado_comparar_proyecto.ipynb",
+    "exit_code": 0,
+    "seconds": 10.89,
+    "checks_ok": true
+  },
+  {
+    "label": "psets_proyecto_modelado_experimentos_proyecto.ipynb",
+    "exit_code": 0,
+    "seconds": 54.88,
+    "checks_ok": true
+  },
+  {
+    "label": "psets_proyecto_modelado_validacion_proyecto.ipynb",
+    "exit_code": 0,
+    "seconds": 4.39,
+    "checks_ok": true
+  }
+]

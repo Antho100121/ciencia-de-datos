@@ -1,0 +1,20 @@
+Entrenamiento: (2380, 10) Prueba: (595, 10)
+
+Registro de MLflow: http://127.0.0.1:5051
+
+<Experiment: artifact_location='file:///C:/Users/HOME/Documents/Codex/2026-12-11/teng/work/mlflow-entrega/artifacts/3', creation_time=1797019615193, experiment_id='3', last_update_time=1797019615193, lifecycle_stage='active', name='tarifa-taxis-comparacion', tags={}>
+linea base           entrenamiento 13.1998   prueba 12.5308
+
+ridge                entrenamiento  2.4939   prueba  2.5565
+
+bosque aleatorio     entrenamiento  0.4739   prueba  1.3016
+
+gradient boosting    entrenamiento  1.0705   prueba  1.2754
+
+red neuronal         entrenamiento  1.0882   prueba  1.1695
+
+Paso 1: OK
+Paso 2: OK
+Paso 3: OK
+Paso 4: OK
+Paso 5: OK

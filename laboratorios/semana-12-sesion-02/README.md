@@ -1,5 +1,8 @@
 # Semana 12, Sesión 2: Despliegue de modelos como servicio de predicción
 
+> Entrega individual asistida. Las salidas se ejecutaron y se conservan; no se simulan intervenciones o conversaciones de clase.
+
+
 > Objetivo de la sesión: exponer el modelo entrenado de tu proyecto como un servicio de predicción mediante una API, empaquetado en un contenedor, con pruebas de su contrato de entrada y salida.
 
 **Lectura previa de esta sesión:** ["Journey to Full-Stack Data Scientist: Model Deployment"](https://towardsdatascience.com/journey-to-full-stack-data-scientist-model-deployment-f385f244ec67/), Towards Data Science.
@@ -16,17 +19,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué pasos separan un modelo entrenado en un notebook de un modelo que otra aplicación puede usar?**
 
-_(tu respuesta)_
+Exportar el pipeline, definir entrada/salida, validar datos, compartir transformaciones, empaquetar dependencias, probar y exponer la interfaz con versión y monitoreo.
 
 **¿Para qué usa el artículo un contenedor, si el servicio ya corre en la máquina de quien lo escribió?**
 
-_(tu respuesta)_
+Fija dependencias y el proceso de arranque para otra máquina. Que responda en mi notebook no demuestra que otra aplicación pueda operarlo.
 
 ## Pregunta de apertura
 
 La sesión pasada, la app leía las tarifas de una tabla calculada de noche. Cuando un pasajero escribe un destino que no estaba reservado, no hay ninguna fila que leer. ¿Qué tendría que existir para que la app le pregunte al modelo en ese momento, y qué le mandaría?
 
-_(tu respuesta)_
+Una API que reciba las features originales conocidas al pedir, calcule derivadas con las funciones del entrenamiento y responda de forma trazable.
 
 ## Ejercicio 1: la tarifa, como servicio
 
@@ -48,41 +51,41 @@ curl -X POST localhost:8000/predecir -H "Content-Type: application/json" -d '{"f
 
 **Respuesta 1 (antes de los TODO):** sin resolver, `/salud` dice que el modelo está cargado, `/predecir` responde 200 y `pytest` dice `3 passed`. ¿Qué de esa salida debería preocuparte?
 
-_(tu respuesta)_
+200 y tres pruebas vacías no garantizan una predicción. Hay que comprobar valores y validación, no solo que el servidor arranca.
 
 **Respuesta 2 (TODO 1):** con el esquema completo, ¿qué esperas que responda el servicio a un viaje sin `distancia_km`? ¿Y a uno sin `zona_origen`?
 
-_(tu respuesta)_
+Sin distancia la imputación puede estimar si el esquema la admite; sin zona de origen obligatoria debe responder 422. Mi servicio de auditoría exige distancia observada positiva porque es parte de su contrato.
 
 **Respuesta 3 (TODO 2):** el modelo se entrenó con `hora_sin`, `hora_cos` y `es_hora_pico`, pero la app manda solo la fecha y hora. ¿Qué pasaría si el servicio calculara `es_hora_pico` con otras horas que las del entrenamiento?
 
-_(tu respuesta)_
+Sería training-serving skew: el mismo viaje tendría distinto vector. Se importa la misma función de features para evitar duplicar reglas.
 
 **Respuesta 4 (TODO 3 y 4):** el código 422 del viaje sin zona de origen, ¿lo produce tu código o FastAPI? ¿La petición llega al modelo?
 
-_(tu respuesta)_
+FastAPI/Pydantic generan 422 durante la validación, antes de invocar el modelo.
 
 **Respuesta 5 (TODO 5):** construye y corre la imagen con el `CMD` sin resolver (`docker build -t servicio-tarifa .` y `docker run -p 8000:8000 servicio-tarifa`). El log dice que uvicorn está corriendo, pero `curl localhost:8000/salud` falla. ¿Por qué?
 
-_(tu respuesta)_
+Uvicorn escucha en loopback dentro del contenedor por defecto; el mapeo de puertos no lo vuelve accesible fuera. Debe usar --host 0.0.0.0.
 
 **Lo que respondió el servicio:**
 
-_(anota la tarifa del viaje de Midtown al aeropuerto, y la respuesta completa al viaje sin zona de origen)_
+El caso de tarifas y su petición inválida se verifican en TestClient y en la evidencia Docker de los servicios del laboratorio. La respuesta inválida es 422 con el campo zona_origen faltante; no se acepta una tarifa fija sin pasar por el modelo.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+Actividad individual asistida; no se inventa voto de una clase presencial ni opciones no incluidas en el README.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+La evidencia debe corresponder a la decisión real y su costo, con datos independientes y pruebas que puedan fallar.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+No hubo discusión en pareja en esta ejecución. La reflexión corresponde a una revisión individual con evidencia de código.
 
 ## Ejercicio 2: el fraude, en el momento del pago
 
@@ -90,19 +93,19 @@ Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). La se
 
 **Respuesta 1:** levanta el servicio y evalúa dos pagos: uno de madrugada, por app, con tarjeta nueva, dos intentos fallidos y ningún viaje previo; otro de la tarde, con tarjeta conocida y 22 viajes previos. ¿Qué probabilidad y qué decisión recibió cada uno?
 
-_(tu respuesta)_
+Pago riesgoso: probabilidad 0.9996, revisar=True. Pago tranquilo: 0.0159, revisar=False. Son respuestas del modelo entrenado, no del DummyClassifier usado en tests.
 
 **Respuesta 2:** el servicio devuelve la decisión (`revisar`) además de la probabilidad. ¿Qué gana la app con eso? ¿Qué tendría que cambiar si la empresa decide mañana que el umbral es 0.20?
 
-_(tu respuesta)_
+La app consume la misma regla de decisión versionada. Cambiar a 0,20 requiere actualizar la política y su evidencia de costo, probarla y desplegarla; no modificar silenciosamente cada cliente.
 
 **Respuesta 3:** el mismo pago, evaluado por este servicio y por el lote de la sesión pasada, ¿da la misma probabilidad? ¿Qué tiene que ser igual en los dos para que así sea?
 
-_(tu respuesta)_
+Coinciden si usan el mismo artefacto, versión de features, orden de columnas y precisión. La API usa la misma preparación; redondear para mostrar no debe alterar la acción auditada.
 
 **Si terminas antes:** manda a `/evaluar_pago` un pago con `"monto": "cuarenta"`. ¿Qué responde el servicio, y qué línea de `servicio_fraude.py` produce esa respuesta?
 
-_(tu respuesta)_
+Responde 422 por el campo monto: float del esquema Pago. No llega al modelo.
 
 ## Ejercicio 3: el servicio de tu proyecto
 
@@ -126,11 +129,11 @@ En `proyecto/README.md`, agrega la sección **Cómo correr el servicio**: cómo 
 
 **¿Qué datos recibe tu servicio, y cuáles de tus features calcula él mismo? ¿Cómo sabes que las calcula igual que en el entrenamiento?**
 
-_(tu respuesta)_
+Recibe fecha de recogida, millas observadas, pasajeros y zonas. Calcula hora seno/coseno y fin de semana mediante modelado.pipeline_proyecto.agregar_features, importada tanto al entrenar como al servir.
 
 **Pega una petición a tu servicio corriendo en el contenedor, y su respuesta:**
 
-_(tu respuesta)_
+Petición real al contenedor: `{"pickup_datetime": "2025-01-20T12:00:00", "dropoff_location_id": 101, "passenger_count": 1, "trip_distance": 3.5, "pickup_location_id": 100}`. Respuesta: `{"id_prediccion": "0138ea674f454717af31ecbfbc53c45f", "tarifa_estimada": 22.26, "version_modelo": "2"}`. [Evidencia](../../psets/proyecto/docs/evidencia_servicio_docker.json).
 
 ## Antes de la próxima sesión
 
@@ -138,4 +141,4 @@ _(tu respuesta)_
 
 Tu servicio carga `modelo.joblib`, el archivo que exportaste hoy. Si la semana que viene reentrenas y vuelves a exportar, el archivo se reemplaza. Si mañana un usuario reclama por una predicción de hoy, ¿cómo sabrías qué modelo la produjo? ¿Y cómo volverías al modelo anterior si el nuevo resulta peor?
 
-_(tu respuesta)_
+Registro id_prediccion, versión y run_id junto con entrada/salida. Conservo versiones en MLflow, exporto una aprobada y reconstruyo; para volver, muevo el alias a una versión anterior, exporto y reinicio.

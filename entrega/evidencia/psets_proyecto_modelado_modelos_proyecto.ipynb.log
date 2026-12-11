@@ -1,0 +1,4 @@
+           modelo  mae_entrenamiento  mae_prueba   brecha  segundos
+       linea base           9.273102    9.433809 0.160708  0.058807
+            ridge           2.677767    2.719625 0.041858  0.075348
+gradient boosting           2.186873    2.321657 0.134784  2.485731

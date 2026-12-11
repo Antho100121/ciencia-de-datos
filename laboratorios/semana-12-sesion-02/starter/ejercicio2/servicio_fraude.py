@@ -51,7 +51,7 @@ def evaluar_pago(pago: Pago):
     datos_preparados = agregar_features(datos)
 
     probabilidad = float(
-        modelo.predict_proba(datos_preparados[columnas])[0, 1]
+        modelo.predict_proba(columnas(datos_preparados))[0, 1]
     )
 
     # Decide si el pago va a revision: revisar vale True cuando la

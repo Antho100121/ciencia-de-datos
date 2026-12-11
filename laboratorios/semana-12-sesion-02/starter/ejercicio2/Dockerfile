@@ -4,7 +4,8 @@
 #
 #     docker build -t servicio-fraude .
 #     docker run -p 8000:8000 servicio-fraude
-FROM python:3.11-slim
+ARG BASE_IMAGE=python:3.11-slim-bookworm
+FROM ${BASE_IMAGE}
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt

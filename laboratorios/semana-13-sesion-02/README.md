@@ -1,5 +1,8 @@
 # Semana 13, Sesión 2: Monitoreo en producción I: métricas de rendimiento
 
+> Entrega individual asistida. Las salidas se ejecutaron y se conservan; no se simulan intervenciones o conversaciones de clase.
+
+
 > Objetivo de la sesión: definir las métricas de monitoreo del modelo de tu proyecto en producción, distinguiendo métricas de sistema (latencia, disponibilidad) de métricas de modelo (desempeño).
 
 **Lectura previa de esta sesión:** ["Machine learning model monitoring: Best practices"](https://www.datadoghq.com/blog/ml-model-monitoring-in-production-best-practices/), Datadog.
@@ -16,17 +19,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿por qué no alcanza con vigilar la salud y el volumen de peticiones del servicio? ¿Qué hay que medir además?**
 
-_(tu respuesta)_
+Un servicio sano puede predecir mal. Hay que vigilar desempeño con etiquetas, calidad de entradas, distribución de features y resultados por grupo, además de disponibilidad y latencia.
 
 **El artículo dice que la verdad (ground truth) a veces llega con demora, o no llega. ¿Qué propone medir mientras tanto?**
 
-_(tu respuesta)_
+Medir distribuciones y calidad de entradas, volumen y distribución de predicciones como señales indirectas; no presentarlas como prueba de precisión sin verdad.
 
 ## Pregunta de apertura
 
 Tu servicio responde en unos milisegundos, `/salud` dice que todo está bien, y cada tarifa dice qué versión la calculó. ¿Qué le pasa a un modelo que responde rápido pero cada vez peor? ¿Cómo te enterarías?
 
-_(tu respuesta)_
+Puede haber deriva o cambio del mecanismo del negocio. Lo detectaría con error y costo conciliados, no con un ping de salud.
 
 ## Ejercicio 1: la tarifa, instrumentada
 
@@ -43,37 +46,37 @@ pytest -v
 
 **Respuesta 1 (antes de los TODO):** los 1156 viajes recibieron su tarifa. ¿Qué dicen `/metricas` y `desempeno.py`? ¿Qué podrías afirmar sobre el servicio en noviembre?
 
-_(tu respuesta)_
+Antes de instrumentarlo, solo se sabía que respondía. No se podía atribuir latencia ni error real del modelo; ahora hay registro y conciliación semanal.
 
 **Respuesta 2 (TODO 1 y 2):** antes de correr la simulación, ¿qué latencia p95 esperas, y cuántos errores de validación? ¿Esperas que la latencia cambie entre la primera y la última semana del mes?
 
-_(tu respuesta)_
+La simulación incluye tres solicitudes mal formadas. No espero que un cambio de tarifa altere mucho la latencia: tiempo de respuesta y error del modelo son cosas distintas.
 
 **Respuesta 3 (TODO 3):** el servicio devuelve `id_prediccion` y lo guarda en el registro. ¿Para qué lo necesita el sistema de cobros? ¿Qué pasaría si solo se guardaran la fecha y la tarifa estimada?
 
-_(tu respuesta)_
+La clave permite una unión uno-a-uno con el cobro. Solo fecha y tarifa no identifican una solicitud única y podrían mezclar etiquetas.
 
 **Respuesta 4 (TODO 4):** el MAE en prueba de la versión 1 fue 1.17. Antes de correr `desempeno.py`, ¿qué esperas para cada semana de noviembre?
 
-_(tu respuesta)_
+Espero error cercano al de prueba antes del cambio y mayor después del aumento. Es una hipótesis que hay que medir con cobros, no inferir de tiempos.
 
 **Lo que mostró el monitoreo:**
 
-_(anota la latencia p95, los errores de validación y de servidor, y el MAE de cada semana)_
+1.159 peticiones: p95 9,21 ms en esta máquina, tres 422 y cero errores de servidor. MAE semanal: 1,179; 1,340; 4,292; 4,304. Los tiempos son observaciones locales, no un SLA garantizado.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+Actividad individual asistida; no se inventa voto de una clase presencial ni opciones no incluidas en el README.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+La evidencia debe corresponder a la decisión real y su costo, con datos independientes y pruebas que puedan fallar.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+No hubo discusión en pareja en esta ejecución. La reflexión corresponde a una revisión individual con evidencia de código.
 
 ## Ejercicio 2: el fraude, cuando la verdad tarda tres semanas
 
@@ -81,19 +84,19 @@ Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). El se
 
 **Respuesta 1:** el reporte da tres tipos de alerta. ¿Cuáles son de sistema y cuáles de modelo? ¿El día de la latencia alta coincide con alguna semana de recall bajo?
 
-_(tu respuesta)_
+Sistema: p95 de 78,2 ms el 10/11. Modelo indirecto: cae la tasa de revisión desde la semana del 16; desempeño: recall 0,276 de esa semana. La latencia alta fue antes, no explica por sí sola el recall.
 
 **Respuesta 2:** la tasa de alertas se puede calcular el mismo día; el recall, tres semanas después. ¿Qué semana mostró primero el problema la tasa de alertas, y cuándo lo confirmó el recall? ¿Por qué la tasa de alertas no alcanza para decir que el modelo empeoró?
 
-_(tu respuesta)_
+La tasa pasó a 0,0503 en la semana del 16 y el recall maduro confirmó 0,276. Puede cambiar la mezcla de pagos sin empeorar el clasificador, por eso una tasa baja es una señal para investigar.
 
 **Respuesta 3:** ¿por qué el reporte no muestra el recall de la semana del 23 de noviembre, si ya hay fraudes confirmados de esa semana?
 
-_(tu respuesta)_
+El domingo 29 más 21 días todavía no había llegado al 14/12. Los contracargos observados son parciales; calcular recall sobre ellos sesgaría la evaluación.
 
 **Si terminas antes:** cambia `HOY` a `"2026-11-30"` y vuelve a correr. ¿Qué semanas tienen recall? ¿Desde qué día el reporte puede mostrar la caída del recall de la semana del 16?
 
-_(tu respuesta)_
+Al 30/11 solo las semanas cuyo domingo +21 días ya pasó pueden juzgarse. La semana del 16 madura el 13/12; antes no se afirma su recall completo.
 
 ## Ejercicio 3: el monitoreo de tu proyecto
 
@@ -115,11 +118,11 @@ Una tabla con cada métrica que vigilas: si es de sistema o de modelo, de dónde
 
 **¿Cuánto tarda en llegar la verdad en tu proyecto, y qué métrica te avisa mientras tanto?**
 
-_(tu respuesta)_
+En auditoría la verdad llega al conciliar el cobro; en la fuente pública hay publicación mensual. Mientras tanto vigilo entradas, disponibilidad y deriva. La simulación usa historia, no un servicio de taxis en vivo.
 
 **¿Qué falla de tu modelo no vería ninguna de tus métricas de sistema?**
 
-_(tu respuesta)_
+Un cambio de precios que eleve el error con entradas y tiempos estables: requiere métrica de modelo con etiquetas.
 
 ## Antes de la próxima sesión
 
@@ -127,4 +130,4 @@ _(tu respuesta)_
 
 Desde el 16 de noviembre, el modelo de la tarifa se equivoca casi cuatro veces más que en prueba. Los viajes que recibe el servicio son del mismo tipo que los de octubre: las mismas zonas, las mismas distancias, las mismas horas. ¿Qué cambió, entonces? ¿Lo hubieras detectado mirando solo los viajes que llegan?
 
-_(tu respuesta)_
+Cambió la relación entre entradas y tarifa, no necesariamente las entradas: deriva conceptual. No se vería con distribuciones de X solamente.

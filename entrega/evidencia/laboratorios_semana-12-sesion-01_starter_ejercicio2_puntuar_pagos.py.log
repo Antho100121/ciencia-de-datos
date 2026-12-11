@@ -1,0 +1,8 @@
+Modelo 9822ba40fb8b: 300 pagos leidos de pagos_ayer.csv, 300 filas en pagos_puntuados.csv
+Cola de revision (umbral 0.1): 26 pagos en cola_revision.csv
+ id_pago  probabilidad_fraude version_modelo
+   70058               0.9984   9822ba40fb8b
+   70222               0.9952   9822ba40fb8b
+   70063               0.9849   9822ba40fb8b
+   70170               0.9820   9822ba40fb8b
+   70059               0.9819   9822ba40fb8b

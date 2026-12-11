@@ -1,0 +1,20 @@
+Filas limpias: 2975
+
+<Figure size 640x480 with 1 Axes>
+             propina_promedio  viajes  sin_propina
+metodo_pago                                       
+efectivo             0.000000     888          888
+tarjeta              4.728762    2027            0
+distancia_km    0.960204
+duracion_min    0.955923
+pasajeros      -0.051145
+propina         0.632852
+tarifa          1.000000
+Name: tarifa, dtype: float64
+119 19
+
+TODO 1: OK
+TODO 2: OK
+TODO 3: OK
+TODO 4: OK
+TODO 5: OK

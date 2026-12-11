@@ -1,0 +1,46 @@
+Entrenamiento: (2380, 11) Prueba: (595, 11)
+
+red neuronal: 279 iteraciones
+
+Pipeline(steps=[('preparar',
+                 ColumnTransformer(transformers=[('numericas',
+                                                  Pipeline(steps=[('imputar',
+                                                                   SimpleImputer(strategy='median')),
+                                                                  ('escalar',
+                                                                   StandardScaler())]),
+                                                  ['distancia_km',
+                                                   'pasajeros']),
+                                                 ('ya_listas', 'passthrough',
+                                                  ['hora_sin', 'hora_cos',
+                                                   'es_fin_de_semana',
+                                                   'es_hora_pico',
+                                                   'es_tarifa_fija']),
+                                                 ('categoricas',
+                                                  Pipeline(steps=[('imputar',
+                                                                   SimpleImputer(strategy='most_frequent')),
+                                                                  ('codificar',
+                                                                   OneHotEncoder(handle_unknown='ignore',
+                                                                                 sparse_output=False))]),
+                                                  ['zona_origen',
+                                                   'zona_destino',
+                                                   'metodo_pago'])])),
+                ('modelo', GradientBoostingRegressor(random_state=7))])
+Red neuronal: 0.9278
+Gradient boosting: 0.8957
+
+prompt_llm.txt escrito: 2954 caracteres
+
+MAE red neuronal:      0.9278
+MAE gradient boosting: 0.8957
+MAE LLM:               1.2660
+
+Caracteres por prompt: 2954
+Tokens estimados por prompt: 738.50
+Prompts para 10 000 viajes: 500
+Costo estimado de entrada: $0.4616
+
+Paso 1: OK
+Paso 2: OK
+Paso 3: OK
+Paso 4: OK
+Paso 5: OK

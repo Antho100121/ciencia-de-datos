@@ -19,7 +19,7 @@ def run(args):
     destination = root / 'reports' / 'execution.json'
     save_json(destination, report)
     try:
-        report['steps']['ingestion'] = download(args.period, root, args.limit)
+        report['steps']['ingestion'] = download(args.period, root, args.limit, args.sampling)
         if args.postgres:
             register_postgres(report['steps']['ingestion'])
             report['steps']['postgres'] = 'OK'
@@ -51,8 +51,9 @@ def run(args):
 def parser():
     result = argparse.ArgumentParser(description='Integrador I: NYC Taxi, pipeline batch reproducible')
     result.add_argument('--period', type=period, default='2025-01')
-    result.add_argument('--limit', type=int, default=20000, help='Primeras N filas reales; 0 procesa todo el mes')
+    result.add_argument('--limit', type=int, default=20000, help='N filas reales según --sampling; 0 procesa todo el mes')
     result.add_argument('--data-dir', type=Path)
+    result.add_argument('--sampling', choices=['first', 'systematic'], default='first')
     result.add_argument('--postgres', action='store_true', help='Registrar ingesta en la base operativa')
     result.add_argument('--skip-spark', action='store_true', help='Solo diagnóstico: marca la ejecución PARTIAL')
     return result

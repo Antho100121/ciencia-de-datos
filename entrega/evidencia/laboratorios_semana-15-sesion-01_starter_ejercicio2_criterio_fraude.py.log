@@ -1,0 +1,12 @@
+Al 2026-12-14:
+            fraudes  recall  costo  madura  ajustar  retirar  decision
+semana                                                                
+2026-11-02       73   0.767    827    True    False    False  mantener
+2026-11-09       72   0.736    907    True    False    False  mantener
+2026-11-16       76   0.276   2359    True     True    False   ajustar
+2026-11-23       66   0.394   1717   False     True    False   esperar
+
+Antes del 2026-11-16, falsas alarmas entre los pagos legitimos: 0.035 del total
+                pagos  falsas_alarmas
+origen_tarjeta                       
+extranjera        244           0.098

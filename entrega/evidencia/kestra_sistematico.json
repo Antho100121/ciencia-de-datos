@@ -1,0 +1,113 @@
+{
+  "id": "12EmaGJ06imyqsUSyaXckd",
+  "namespace": "ciencia.datos",
+  "flowId": "nyc_taxi_integrador",
+  "flowRevision": 2,
+  "taskRunList": [
+    {
+      "id": "6xzK615dMy5HA4yB3v0zNk",
+      "executionId": "12EmaGJ06imyqsUSyaXckd",
+      "namespace": "ciencia.datos",
+      "flowId": "nyc_taxi_integrador",
+      "taskId": "pipeline_completo",
+      "attempts": [
+        {
+          "state": {
+            "current": "SUCCESS",
+            "histories": [
+              {
+                "state": "CREATED",
+                "date": "2026-12-11T21:24:27.123632Z"
+              },
+              {
+                "state": "RUNNING",
+                "date": "2026-12-11T21:24:27.123635Z"
+              },
+              {
+                "state": "SUCCESS",
+                "date": "2026-12-11T21:24:43.027315Z"
+              }
+            ],
+            "duration": "PT15.903683S",
+            "startDate": "2026-12-11T21:24:27.123632Z",
+            "endDate": "2026-12-11T21:24:43.027315Z"
+          },
+          "workerId": "2930dae4-ac49-4473-bb26-9d5ec921f41f"
+        }
+      ],
+      "outputs": {
+        "vars": {},
+        "exitCode": 0,
+        "taskRunner": {
+          "containerId": "f21466e6ef2e810a6577f526a47c0069ce0b1901054b1002809f769034e2876b"
+        },
+        "outputFiles": {}
+      },
+      "state": {
+        "current": "SUCCESS",
+        "histories": [
+          {
+            "state": "CREATED",
+            "date": "2026-12-11T21:24:26.628053Z"
+          },
+          {
+            "state": "SUBMITTED",
+            "date": "2026-12-11T21:24:26.656509Z"
+          },
+          {
+            "state": "RUNNING",
+            "date": "2026-12-11T21:24:27.121334Z"
+          },
+          {
+            "state": "SUCCESS",
+            "date": "2026-12-11T21:24:43.031311Z"
+          }
+        ],
+        "duration": "PT16.403258S",
+        "startDate": "2026-12-11T21:24:26.628053Z",
+        "endDate": "2026-12-11T21:24:43.031311Z"
+      }
+    }
+  ],
+  "inputs": {
+    "limit": 20000,
+    "period": "2025-01",
+    "sampling": "systematic"
+  },
+  "labels": [
+    {
+      "key": "system.from",
+      "value": "api"
+    },
+    {
+      "key": "system.correlationId",
+      "value": "12EmaGJ06imyqsUSyaXckd"
+    }
+  ],
+  "state": {
+    "current": "SUCCESS",
+    "histories": [
+      {
+        "state": "CREATED",
+        "date": "2026-12-11T21:24:26.286194Z"
+      },
+      {
+        "state": "RUNNING",
+        "date": "2026-12-11T21:24:26.633785Z"
+      },
+      {
+        "state": "SUCCESS",
+        "date": "2026-12-11T21:24:43.177126Z"
+      }
+    ],
+    "duration": "PT16.890932S",
+    "startDate": "2026-12-11T21:24:26.286194Z",
+    "endDate": "2026-12-11T21:24:43.177126Z"
+  },
+  "originalId": "12EmaGJ06imyqsUSyaXckd",
+  "deleted": false,
+  "metadata": {
+    "attemptNumber": 1,
+    "originalCreatedDate": "2026-12-11T21:24:26.286336Z"
+  }
+}

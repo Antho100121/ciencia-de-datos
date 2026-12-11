@@ -1,0 +1,26 @@
+{
+  "salud": {
+    "estado": "ok",
+    "modelo_cargado": true,
+    "version_modelo": "2",
+    "run_id": "f4f711aae3d24ab69921f2d4dbf8ff4d"
+  },
+  "metricas": {
+    "peticiones": 301,
+    "errores_validacion": 1,
+    "errores_servidor": 0,
+    "ventana_latencia": 301,
+    "latencia_p50_ms": 7.575,
+    "latencia_p95_ms": 9.23
+  },
+  "deriva": {
+    "viajes_en_ventana": 300,
+    "psi": {
+      "trip_distance": 0.0409,
+      "pickup_location_id": 0.4697
+    },
+    "umbral": 0.532085918195432,
+    "alerta": false
+  },
+  "casos": 300
+}

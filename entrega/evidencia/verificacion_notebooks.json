@@ -1,0 +1,80 @@
+[
+  {
+    "label": "laboratorios_semana-08-sesion-02_starter_ejercicio1_explorar.ipynb",
+    "exit_code": 0,
+    "seconds": 4.02,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-08-sesion-02_starter_ejercicio2_relaciones.ipynb",
+    "exit_code": 0,
+    "seconds": 3.3,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-09-sesion-01_starter_ejercicio1_features_tiempo.ipynb",
+    "exit_code": 0,
+    "seconds": 2.8,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-09-sesion-01_starter_ejercicio2_features_zona.ipynb",
+    "exit_code": 0,
+    "seconds": 2.25,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-10-sesion-01_starter_ejercicio1_linea_base_y_ensamblaje.ipynb",
+    "exit_code": 0,
+    "seconds": 4.52,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-10-sesion-01_starter_ejercicio2_regularizacion.ipynb",
+    "exit_code": 0,
+    "seconds": 8.23,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-10-sesion-02_starter_ejercicio1_red_neuronal.ipynb",
+    "exit_code": 0,
+    "seconds": 6.5,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-10-sesion-02_starter_ejercicio2_tres_soluciones.ipynb",
+    "exit_code": 0,
+    "seconds": 6.42,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-11-sesion-01_starter_ejercicio1_registrar_corridas.ipynb",
+    "exit_code": 0,
+    "seconds": 23.56,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-11-sesion-01_starter_ejercicio2_comparar_y_elegir.ipynb",
+    "exit_code": 0,
+    "seconds": 28.94,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-11-sesion-02_starter_ejercicio1_validacion.ipynb",
+    "exit_code": 0,
+    "seconds": 15.88,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-11-sesion-02_starter_ejercicio2_fraude_y_umbral.ipynb",
+    "exit_code": 0,
+    "seconds": 9.7,
+    "checks_ok": true
+  },
+  {
+    "label": "laboratorios_semana-14-sesion-01_starter_ejercicio1_ejercicio1_deriva.ipynb",
+    "exit_code": 0,
+    "seconds": 9.94,
+    "checks_ok": true
+  }
+]

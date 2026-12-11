@@ -1,0 +1,29 @@
+5874 pagos evaluados del 2026-11-02 al 2026-11-29
+
+Latencia p95 por dia (ms), los cinco dias mas lentos:
+dia
+2026-11-10    78.2
+2026-11-15     6.5
+2026-11-28     6.3
+2026-11-09     6.3
+2026-11-07     6.3
+
+Tasa de alertas por semana:
+semana
+2026-11-02    0.0706
+2026-11-09    0.0685
+2026-11-16    0.0503
+2026-11-23    0.0456
+
+Recall por semana madura, al 2026-12-14:
+            fraudes  detectados  recall
+semana                                 
+2026-11-02       73          56   0.767
+2026-11-09       72          53   0.736
+2026-11-16       76          21   0.276
+
+Alertas:
+- sistema: el 2026-11-10 la latencia p95 fue 78.2 ms
+- modelo (indirecta): la semana del 2026-11-16 mando a revision 0.050 de los pagos
+- modelo (indirecta): la semana del 2026-11-23 mando a revision 0.046 de los pagos
+- modelo: la semana del 2026-11-16 detecto 0.276 de los fraudes

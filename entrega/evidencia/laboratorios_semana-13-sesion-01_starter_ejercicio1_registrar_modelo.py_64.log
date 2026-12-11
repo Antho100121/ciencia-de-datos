@@ -1,0 +1,3 @@
+Registered model 'tarifa-taxis' already exists. Creating a new version of this model...
+Created version '2' of model 'tarifa-taxis'.
+Version 2 de tarifa-taxis: red de 64 neuronas, MAE 1.1695

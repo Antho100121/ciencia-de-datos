@@ -11,6 +11,9 @@ inputs:
   - id: limit
     type: INT
     defaults: 20000
+  - id: sampling
+    type: STRING
+    defaults: systematic
 tasks:
   - id: pipeline_completo
     type: io.kestra.plugin.scripts.shell.Commands
@@ -28,8 +31,9 @@ tasks:
       PGPASSWORD: taxi_local
       NYC_PERIOD: '{{ inputs.period }}'
       NYC_LIMIT: '{{ inputs.limit }}'
+      NYC_SAMPLING: '{{ inputs.sampling }}'
     commands:
-      - python /app/pipeline.py --period "$NYC_PERIOD" --limit "$NYC_LIMIT" --postgres
+      - python /app/pipeline.py --period "$NYC_PERIOD" --limit "$NYC_LIMIT" --sampling "$NYC_SAMPLING" --postgres
     retry:
       type: constant
       interval: PT30S

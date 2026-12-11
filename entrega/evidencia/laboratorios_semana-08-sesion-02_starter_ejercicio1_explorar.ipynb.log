@@ -1,0 +1,35 @@
+Dimensiones: (3000, 10)
+id_viaje               0
+fecha_hora_inicio      0
+zona_origen            0
+zona_destino           0
+distancia_km           0
+duracion_min           0
+pasajeros            120
+metodo_pago           60
+tarifa                 0
+propina                0
+dtype: int64
+       id_viaje  distancia_km  duracion_min  pasajeros   tarifa  propina
+count   3000.00       3000.00       3000.00    2880.00  3000.00  3000.00
+mean    1500.50          8.44         24.66       1.61    31.39     3.29
+std      866.17          7.16         18.80       1.15    70.99     3.63
+min        1.00          0.00        -74.00       0.00     1.60     0.00
+25%      750.75          3.74         12.10       1.00    13.99     0.00
+50%     1500.50          6.73         20.45       1.00    22.60     2.48
+75%     2250.25         10.51         30.70       2.00    32.55     4.79
+max     3000.00         45.43        151.40       6.00   999.99    17.49
+
+<Figure size 640x480 with 1 Axes>
+<Figure size 640x480 with 1 Axes>
+Q1, Q3, IQR, límite: 13.99 32.552499999999995 18.562499999999993 60.39624999999998
+tarifa
+70.00     302
+999.99     15
+64.16       1
+63.76       1
+77.81       1
+Name: count, dtype: int64
+
+999.99: 15 Tarifa fija 70: 302
+Duraciones negativas: 10
